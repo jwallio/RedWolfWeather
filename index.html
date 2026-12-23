@@ -1304,7 +1304,7 @@ function dayHours(all,date){
     });
     return{h:a,src:"National Weather Service hourly forecast"+(fill.length?". "+fill.join(" and ").replace("and Rain","and rain")+" from Open-Meteo":"")};
   }
-  return{h:b,src:"Open-Meteo hourly forecast. Days this far out are less certain"};
+  return{h:b,src:"Open-Meteo hourly forecast"+(Date.parse(date+"T12:00")-n>5*86400000?". Days this far out are less certain":"")};
 }
 function hrLabel(k,long){var h=+k.substring(11,13);return(h%12||12)+(long?h<12?" AM":" PM":h<12?"a":"p");}
 
@@ -1368,12 +1368,12 @@ function drawDay(p){
   if(lo<32&&hi>32&&gs>5)o+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+f(Y(32))+'" y2="'+f(Y(32))+'" class="fz"/>';
   function path(key,fy){var d="",pen=false;H.forEach(function(h,i){if(h[key]==null){pen=false;return;}d+=(pen?"L":"M")+f(X(i))+" "+f(fy(h[key]));pen=true;});return d;}
   o+='<path d="'+path("dew",Y)+'" class="ln dew"/><path d="'+path("t",Y)+'" class="ln tmp"/>';
+  var mx=0,mn=0;H.forEach(function(h,i){if(h.t>H[mx].t)mx=i;if(h.t<H[mn].t)mn=i;});
   if(lo<32&&hi>32&&gs>5){ // label the freezing line where the curves leave the most room
     var best=null;
-    for(var fx=L+30;fx<=W-Rr-30;fx+=20){var gap=99;H.forEach(function(h,i){if(Math.abs(X(i)-fx)<44+step)[h.t,h.dew].forEach(function(v){if(v!=null)gap=Math.min(gap,Math.abs(Y(v)-Y(32)+8));});});if(!best||gap>best[1])best=[fx,gap];}
+    for(var fx=L+30;fx<=W-Rr-30;fx+=20){var gap=99;H.forEach(function(h,i){if(Math.abs(X(i)-fx)<44+step)[h.t,h.dew].forEach(function(v){if(v!=null)gap=Math.min(gap,Math.abs(Y(v)-Y(32)+8));});if((i===mx||i===mn)&&Math.abs(X(i)-fx)<60)gap=Math.min(gap,Math.abs(Y(h.t)-Y(32)-5));});if(!best||gap>best[1])best=[fx,gap];}
     if(best[1]>10)o+=txt(best[0],Y(32)-4,"Freezing");
   }
-  var mx=0,mn=0;H.forEach(function(h,i){if(h.t>H[mx].t)mx=i;if(h.t<H[mn].t)mn=i;});
   (H[mx].t===H[mn].t?[mx]:[mx,mn]).forEach(function(q){o+='<circle cx="'+f(X(q))+'" cy="'+f(Y(H[q].t))+'" r="4" class="dot"/>'+txt(Math.min(W-Rr-12,Math.max(L+16,X(q))),Y(H[q].t)-9,H[q].t+"°","b");});
   // chance of rain
   [0,50,100].forEach(function(v){o+=grid(rT+rH-v/100*rH,v+"%");});
