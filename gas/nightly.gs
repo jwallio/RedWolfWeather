@@ -22,8 +22,6 @@ var TZ = 'America/New_York';
 //   Execute as: Me   |   Who has access: Anyone
 //
 // GET  ?tab=Accuracy           → returns { rows: [...] }
-// GET  ?action=write&tab=Accuracy&date=YYYY-MM-DD&col=val...
-//                              → writes values, returns { ok:true }
 // ─────────────────────────────────────────────────────────────
 function doGet(e) {
   var p = e && e.parameter ? e.parameter : {};
@@ -34,44 +32,8 @@ function doGet(e) {
     var sheet = ss.getSheetByName(tabName);
     if (!sheet) return jsonOut({ error: 'Sheet not found: ' + tabName });
 
-    // ── WRITE action ──────────────────────────────────────────
-    if (p.action === 'write') {
-      var dateStr = p.date || '';
-      if (!dateStr) return jsonOut({ error: 'Missing date param' });
-
-      var updates = {};
-      Object.keys(p).forEach(function(k) {
-        if (k !== 'action' && k !== 'tab' && k !== 'date') updates[k] = p[k];
-      });
-
-      var data    = sheet.getDataRange().getValues();
-      var headers = data[0].map(function(h) { return String(h).trim(); });
-      var dateCol = headers.indexOf('date');
-      if (dateCol < 0) dateCol = 0;
-
-      var rowIdx = -1;
-      for (var i = 1; i < data.length; i++) {
-        if (normDateStr_(data[i][dateCol]) === dateStr) { rowIdx = i; break; }
-      }
-      if (rowIdx < 0) {
-        var newRow = new Array(headers.length).fill('');
-        newRow[dateCol] = dateStr;
-        sheet.appendRow(newRow);
-        data   = sheet.getDataRange().getValues();
-        rowIdx = data.length - 1;
-      }
-
-      var wrote = [];
-      Object.keys(updates).forEach(function(k) {
-        var ci = headers.indexOf(k);
-        if (ci >= 0) {
-          sheet.getRange(rowIdx + 1, ci + 1).setValue(updates[k]);
-          wrote.push(k);
-        }
-      });
-
-      return jsonOut({ ok: true, date: dateStr, wrote: wrote });
-    }
+    // Read-only on purpose: this URL is public, so it must not accept writes.
+    // All logging is done by the timed functions below.
 
     // ── READ (default) ────────────────────────────────────────
     var data    = sheet.getDataRange().getValues();
