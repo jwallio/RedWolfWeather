@@ -755,7 +755,7 @@ footer a{color:var(--mu)!important;font-size:12px!important;text-decoration:unde
       <canvas id="wxSceneCanvas"></canvas>
     </div>
     <div class="cond-overlay">
-      <div class="cond-loc" id="condLoc">RED WOLF FARM — S. WAKE COUNTY, NC — KNCRALEI381</div>
+      <div class="cond-loc" id="condLoc">RED WOLF FARM — S. WAKE COUNTY, NC — KNCRALEI761</div>
       <div class="stn-note" id="stnNote" hidden></div>
       <div class="cond-top">
         <div class="cond-temp"><span class="ld" id="temp">--</span><sup>°F</sup></div>
@@ -854,7 +854,7 @@ footer a{color:var(--mu)!important;font-size:12px!important;text-decoration:unde
 </main>
 
 <footer>
-  <p><strong>Red Wolf Weather</strong> - Station <strong>KNCRALEI381</strong> - Red Wolf Farm - S. Wake County, NC</p>
+  <p><strong>Red Wolf Weather</strong> - Station <strong>KNCRALEI761</strong> - Red Wolf Farm - S. Wake County, NC</p>
   <p>Weather: Open-Meteo &amp; NWS - Alerts: NWS - Climate: NOAA ACIS - Maps: Windy</p>
   <p>Tuffy's Storm Prediction System v2.0 - Wolfpack Weather Network - NC State Athletics</p>
   <p style="margin-top:4px"><a href="raleigh-sim.html" target="_blank" style="color:rgba(0,0,0,.7);font-size:11px;text-decoration:none;letter-spacing:.5px">🏙️ Gunnar's Raleigh Sim Game</a></p>
@@ -1111,7 +1111,7 @@ function wxFlagUrl(loc){
 
 function wxApplyLocUI(loc){
   var isCustom=loc&&loc.isCustom;
-  var condLbl=isCustom?loc.name.toUpperCase():'RED WOLF FARM — S. WAKE COUNTY, NC — KNCRALEI381';
+  var condLbl=isCustom?loc.name.toUpperCase():'RED WOLF FARM — S. WAKE COUNTY, NC — KNCRALEI761';
   var cl=$('condLoc');if(cl)cl.textContent=condLbl;
   var img=$('wxImg');
   if(img){img.src=wxFlagUrl(loc);img.style.objectPosition=isCustom?'center center':'center 30%';}
@@ -1141,10 +1141,11 @@ function feelsLike(imp){
   if(t>=80&&imp.heatIndex!=null)return imp.heatIndex;
   return t;
 }
-// Station for current conditions first, then the next one that is reporting.
+// Red Wolf Farm first. While it is down, the next station in the list that is reporting
+// fills in (KNCRALEI381 is the closest). The farm takes over again by itself.
 // Resolves to {own:bool,name,obs} or null. Readings over 90 minutes old don't count.
-var MAIN_STATION="KNCRALEI381";
-var FARM_FALLBACK=["KNCRALEI761","KNCRALEI1276","KNCRALEI828"];
+var MAIN_STATION="KNCRALEI761";
+var FARM_FALLBACK=["KNCRALEI381","KNCRALEI1276","KNCRALEI828"];
 function wuCurrent(id){
   return fetch("https://api.weather.com/v2/pws/observations/current?stationId="+id+"&format=json&units=e&apiKey="+WU_COMMUNITY_KEY)
     .then(function(r){return r.status===200?r.json():null;})
@@ -1155,7 +1156,7 @@ function farmObs(){
   return Promise.all([MAIN_STATION].concat(FARM_FALLBACK).map(wuCurrent)).then(function(r){
     for(var i=0;i<r.length;i++)if(r[i]){
       var st=PWS_STATIONS.filter(function(s){return s.id===r[i].stationID;})[0];
-      return{own:i===0,name:st?st.name:r[i].stationID,obs:r[i]};
+      return{own:i===0,name:st?st.name+" ("+st.id+")":r[i].stationID,obs:r[i],rain:i===0&&r[2]?r[2].imperial.precipTotal:null};
     }
     return null;
   });
@@ -1186,10 +1187,13 @@ function fetchConditions(){
       var x=farm.obs,imp=x.imperial;
       o.t=rnd(imp.temp);o.feels=rnd(feelsLike(imp));o.dew=rnd(imp.dewpt);o.humid=rnd(x.humidity);
       o.wspd=rnd(imp.windSpeed);o.wdir=x.winddir;o.gust=rnd(imp.windGust);o.uv=rnd(x.uv);
-      // Pressure stays the sea-level model value: KNCRALEI381 is not adjusted to sea level (reads ~0.28 inHg low)
-      o.prec=imp.precipTotal!=null?Number(imp.precipTotal).toFixed(2):null;
+      // Only the farm's own pressure is used. KNCRALEI381 is not adjusted to sea level (reads ~0.28 inHg low),
+      // so fill-in stations keep the sea-level model value.
+      if(farm.own&&imp.pressure!=null)o.pres=Number(imp.pressure).toFixed(2);
+      // With the farm online, rain comes from KNCRALEI1276, as before
+      var rain=farm.rain!=null?farm.rain:imp.precipTotal;o.prec=rain!=null?Number(rain).toFixed(2):null;
       o.updated=x.stationID+" · observed "+clockStr(new Date(x.epoch*1000));
-      if(!farm.own)o.note=MAIN_STATION+" is offline. Showing nearby station "+farm.name+" ("+x.stationID+").";
+      if(!farm.own)o.note="Red Wolf Farm's station is offline. Showing neighboring station "+farm.name+".";
     }else{
       o.t=rnd(c.temperature_2m);o.feels=rnd(c.apparent_temperature);o.dew=rnd(c.dew_point_2m);o.humid=rnd(c.relative_humidity_2m);
       o.wspd=rnd(c.wind_speed_10m);o.wdir=c.wind_direction_10m;o.gust=rnd(c.wind_gusts_10m);o.uv=rnd(c.uv_index);
@@ -2729,7 +2733,7 @@ function fetchMicroclimate(){
   Promise.all([farmObs(),fetchRduLive()]).then(function(res){
     var farm=res[0],fx=farm&&farm.obs,fi=fx&&fx.imperial||{};
     var rwfTemp=condText(rnd(fi.temp)),rwfHumid=condText(fx?rnd(fx.humidity):null),rwfDewpt=condText(rnd(fi.dewpt)),rwfWind=condText(rnd(fi.windSpeed));
-    var rwfTitle=!farm?'🐺 Red Wolf Farm (offline)':farm.own?'🐺 Red Wolf Farm · '+MAIN_STATION+' (live)':'📍 '+escH(farm.name)+' (live, '+MAIN_STATION+' offline)';
+    var rwfTitle=!farm?'🐺 Red Wolf Farm (offline)':farm.own?'🐺 Red Wolf Farm (live)':'📍 Neighbor '+escH(farm.name)+' (live, farm station offline)';
     function mcRow(lbl,val){return'<div class="mc-row"><span class="mc-row-lbl">'+lbl+'</span><span class="mc-row-val">'+val+'</span></div>';}
     // Build live comparison section
     var html='<div class="mc-wrap">'+
