@@ -542,6 +542,31 @@ header{background:var(--p1);border-bottom:0;padding:10px 18px;flex-wrap:nowrap;g
 .hr{background:none;border:0;min-width:76px;padding:8px 6px}
 .hr-v{font-size:19px;font-weight:600}
 .ext-day{border-radius:8px}.ext-day.today{border-color:var(--bd2);background:var(--tint-red)}
+.ext-day{font:inherit;color:inherit;cursor:pointer;position:relative}
+:where(.ext-day>span){display:block}
+.ext-day:hover{border-color:var(--mu)}
+.ext-day[aria-expanded=true]{border-color:var(--c-blue);box-shadow:inset 0 0 0 1px var(--c-blue)}
+.ext-day::after{content:"";position:absolute;top:14px;right:12px;width:7px;height:7px;border:solid var(--mu);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ext-day[aria-expanded=true]::after{transform:rotate(225deg);top:18px}
+.day-panel{--tmp:#c2500a;--dew:#1f6fc4;flex:0 0 100%;min-width:0;background:var(--p1);border:1px solid var(--bd2);border-radius:10px;padding:14px 16px}
+[data-theme=dark] .day-panel{--tmp:#e07b3c;--dew:#3d8fe0}
+.day-hd{display:flex;justify-content:space-between;align-items:center}.day-hd h3{font-size:17px}
+.day-read{font-size:14px;margin:6px 0 4px;color:var(--mu)}
+.day-read b{color:var(--tx)}.day-read .sky{color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.day-read .nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:560px;margin-top:4px}
+.day-read .nums b{display:block;font-size:17px;white-space:nowrap}.day-read .nums span{font-size:12px}
+.day-chart{position:relative;touch-action:pan-y;cursor:crosshair;user-select:none;-webkit-user-select:none;border-radius:6px}
+.day-chart svg{display:block;overflow:visible}
+.day-chart text{font:12px var(--font);fill:var(--mu)}.day-chart text.b{fill:var(--tx);font-weight:700}.day-chart text.ic{font-size:18px}
+.day-chart .g{stroke:var(--bd);stroke-width:1}.day-chart .fz{stroke:var(--mu);stroke-dasharray:4 4}
+.day-chart .nt{fill:rgb(var(--ink)/.045)}
+.day-chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.day-chart .ln.tmp{stroke:var(--tmp);stroke-width:2.5}.day-chart .ln.dew{stroke:var(--dew)}.day-chart .ln.wnd{stroke:var(--mu)}
+.day-chart .br{fill:var(--c-cyan)}.day-chart .dot{fill:var(--tmp);stroke:var(--p1);stroke-width:2}
+.day-chart .cur line{stroke:var(--tx);stroke-width:1}
+.day-t{position:absolute;left:0;font-size:13px;font-weight:600;color:var(--tx);display:flex;gap:14px;pointer-events:none}
+.day-t span{display:flex;align-items:center;gap:6px}.day-t i{width:16px;height:3px;border-radius:2px}.day-t .tmp i{background:var(--tmp)}.day-t .dew i{background:var(--dew)}
+.day-tbl{overflow-x:auto}.day-src{font-size:12px;color:var(--mu);margin-top:8px}.day-none{font-size:14px;color:var(--mu)}
 .ext-desc{color:var(--tx);font-size:13px}
 .ext-range{height:8px;margin-top:8px}.ext-range-track{top:0}
 .ext-meta{display:flex;justify-content:center;flex-wrap:wrap;gap:2px 8px;margin-top:8px}
@@ -629,6 +654,10 @@ footer p{line-height:1.7;font-size:13px;color:var(--mu)}footer a{color:var(--mu)
   .ext-grid{display:block}
   .ext-day,.ext-day.today{display:grid;grid-template-columns:52px 34px 1fr auto;column-gap:10px;align-items:center;text-align:left;border-width:0 0 1px;border-radius:0;background:none;padding:10px 0;border-color:var(--bd)}
   .ext-day:last-child{border-bottom:0}
+  .ext-dow{align-self:end}.ext-date{align-self:start}
+  .ext-day,.ext-day.today{width:100%;padding-right:20px}.ext-day::after{top:50%;right:3px;margin-top:-6px}.ext-day[aria-expanded=true]::after{top:50%;margin-top:-1px}
+  .ext-day[aria-expanded=true]{box-shadow:none;border-color:transparent}
+  .day-panel{border-width:0 0 1px;border-color:var(--bd);border-radius:0;padding:4px 0 14px}
   .ext-dow{grid-area:1/1;margin:0}.ext-date{grid-area:2/1;margin:0}
   .ext-icon{grid-area:1/2/3/3;margin:0}
   .ext-desc{grid-area:1/3;margin:0;min-height:0;line-height:1.35}
@@ -652,7 +681,7 @@ footer p{line-height:1.7;font-size:13px;color:var(--mu)}footer a{color:var(--mu)
 <body>
 
 <!-- TOOLTIPS -->
-<div class="tip-overlay" id="tipForecast" role="dialog" aria-modal="true" aria-labelledby="tipForecastT"><div class="tip-panel"><button class="tip-close" aria-label="Close" onclick="closeTip('tipForecast')">&times;</button><div class="tip-title" id="tipForecastT">Reading the 10-Day Forecast</div><div class="tip-body"><div class="tip-label">Temperature Range Bar</div>Each bar spans <strong style="color:var(--c-blue)">Low</strong> to <strong style="color:var(--c-orange)">High</strong>, positioned relative to the full 10 days. Each day's low is its early-morning low, so tonight's low appears on tomorrow's card.<div class="tip-divider"></div><div class="tip-color-row"><div class="tip-swatch" style="background:#ff6600"></div><strong>Orange</strong> 80F+</div><div class="tip-color-row"><div class="tip-swatch" style="background:#ffcc00"></div><strong>Yellow</strong> 60-79F</div><div class="tip-color-row"><div class="tip-swatch" style="background:#4488ff"></div><strong>Blue</strong> Below 60F</div></div></div></div>
+<div class="tip-overlay" id="tipForecast" role="dialog" aria-modal="true" aria-labelledby="tipForecastT"><div class="tip-panel"><button class="tip-close" aria-label="Close" onclick="closeTip('tipForecast')">&times;</button><div class="tip-title" id="tipForecastT">Reading the 10-day forecast</div><div class="tip-body"><div class="tip-label">Hourly charts</div>Tap a day to open them, then slide across the charts to read any hour. The first 6 or 7 days use the National Weather Service hourly forecast. Later days use Open-Meteo and are less certain. The low on each card is for the night before, so an evening cold front can take the chart below it.<div class="tip-divider"></div><div class="tip-label">Temperature Range Bar</div>Each bar spans <strong style="color:var(--c-blue)">Low</strong> to <strong style="color:var(--c-orange)">High</strong>, positioned relative to the full 10 days. Each day's low is its early-morning low, so tonight's low appears on tomorrow's card.<div class="tip-divider"></div><div class="tip-color-row"><div class="tip-swatch" style="background:#ff6600"></div><strong>Orange</strong> 80F+</div><div class="tip-color-row"><div class="tip-swatch" style="background:#ffcc00"></div><strong>Yellow</strong> 60-79F</div><div class="tip-color-row"><div class="tip-swatch" style="background:#4488ff"></div><strong>Blue</strong> Below 60F</div></div></div></div>
 <div class="tip-overlay" id="tipAccuracy" role="dialog" aria-modal="true" aria-labelledby="tipAccuracyT"><div class="tip-panel"><button class="tip-close" aria-label="Close" onclick="closeTip('tipAccuracy')">&times;</button><div class="tip-title" id="tipAccuracyT">Gainey's forecast accountability</div><div class="tip-body"><div class="tip-color-row"><div class="tip-swatch" style="background:#00d44a"></div><strong>HIT</strong> — Hi &amp; Lo both within 1° of actual</div><div class="tip-color-row"><div class="tip-swatch" style="background:#FFD700"></div><strong>CLOSE</strong> — Average error 2–4°</div><div class="tip-color-row"><div class="tip-swatch" style="background:#ef4444"></div><strong>MISS</strong> — Average error 5°+</div><div class="tip-divider"></div><div class="tip-label">Lead-Time Cards</div>Each card shows NWS accuracy for forecasts made <strong>N days before</strong> the target date. 1-Day Out = next-day forecast; 5-Day Out = five days ahead. Accuracy naturally decreases with lead time.<div class="tip-divider"></div><div class="tip-label">Methodology</div>At <strong>8 PM</strong> each evening, forecasts are recorded for all 5 upcoming days from NWS Raleigh. Actuals are the observed <strong>high &amp; low from NWS KRDU</strong> station data.</div></div></div>
 <div class="tip-overlay" id="tipAlmanac" role="dialog" aria-modal="true" aria-labelledby="tipAlmanacT"><div class="tip-panel"><button class="tip-close" aria-label="Close" onclick="closeTip('tipAlmanac')">&times;</button><div class="tip-title" id="tipAlmanacT">Raleigh Wx Almanac</div><div class="tip-body"><strong>Year-to-date climate stats</strong> vs 30-year normals (1991-2020). Data from the official <strong>NWS daily climate record</strong> for RDU Airport, through yesterday.<div class="tip-divider"></div><div class="tip-color-row"><div class="tip-swatch" style="background:#ff8844"></div><strong>Orange</strong> Above normal</div><div class="tip-color-row"><div class="tip-swatch" style="background:#77aaff"></div><strong>Blue</strong> Below normal</div><div class="tip-color-row"><div class="tip-swatch" style="background:#00d44a"></div><strong>Green</strong> Near normal</div></div></div></div>
 
@@ -720,7 +749,7 @@ footer p{line-height:1.7;font-size:13px;color:var(--mu)}footer a{color:var(--mu)
   </div>
 
   <div class="blk">
-    <h2 class="sec">10-day forecast <button type="button" class="tip-btn" aria-label="What does this mean?" onclick="openTip('tipForecast')">?</button></h2>
+    <h2 class="sec">10-day forecast <em>Tap a day for hourly charts</em> <button type="button" class="tip-btn" aria-label="What does this mean?" onclick="openTip('tipForecast')">?</button></h2>
     <div class="card" style="padding:18px"><div class="ext-grid" id="ext-grid"></div></div>
   </div>
 
@@ -1190,7 +1219,7 @@ function buildRangeBar(hi,lo,mn,mx){
   var l=Math.round(((lo-mn)/range)*100);
   var w=Math.max(8,Math.round(((hi-lo)/range)*100));
   var c=hi>=80?"#ff6600":hi>=60?"#ffcc00":"#4488ff";
-  return '<div class="ext-range"><div class="ext-range-track" style="left:'+l+'%;width:'+w+'%;background:linear-gradient(90deg,#4488ff,'+c+')"></div></div>';
+  return '<span class="ext-range"><span class="ext-range-track" style="left:'+l+'%;width:'+w+'%;background:linear-gradient(90deg,#4488ff,'+c+')"></span></span>';
 }
 
 // Map NWS icon URLs to emojis
@@ -1207,6 +1236,155 @@ function nwsIcon(iconUrl,isDaytime){
   if(u.indexOf("sct")>=0||u.indexOf("few")>=0)return isDaytime?"🌤️":"🌙";
   if(u.indexOf("skc")>=0||u.indexOf("clear")>=0||u.indexOf("sunny")>=0)return isDaytime?"☀️":"🌙";
   return isDaytime?"🌤️":"🌙";
+}
+
+// ── Hourly charts for one day (tap a card in the 10-day forecast) ──
+var _dayOpen=null,_hourly={key:null,p:null};
+
+// All hours we can get: NWS where it covers the day, Open-Meteo for the rest.
+// Each hour: {k:"2026-12-23T14", t, dew, pop, wind, dir, icon}, in the location's own time.
+function loadHourly(){
+  var L=siteGetLoc(),key=L.lat+","+L.lon;
+  if(_hourly.key===key&&Date.now()-_hourly.at<1800000)return _hourly.p;
+  var dark={}; // which hours are after sunset, for the icons and shading
+  var nws=fetch("https://api.weather.gov/points/"+key).then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(d){return fetch(d.properties.forecastHourly);}).then(function(r){if(!r.ok)throw 0;return r.json();})
+    .then(function(d){return d.properties.periods.map(function(p){
+      var w=String(p.windSpeed||"").match(/\d+/g),dp=p.dewpoint&&p.dewpoint.value;
+      return{k:p.startTime.substring(0,13),t:p.temperature,dew:dp==null?null:Math.round(dp*9/5+32),
+        pop:p.probabilityOfPrecipitation&&p.probabilityOfPrecipitation.value||0,wind:w?+w[w.length-1]:null,dir:p.windDirection||"",
+        img:p.icon,day:p.isDaytime,sky:p.shortForecast};
+    });}).catch(function(){return [];});
+  var om=fetch("https://api.open-meteo.com/v1/forecast?latitude="+L.lat+"&longitude="+L.lon+"&hourly=temperature_2m,dew_point_2m,precipitation_probability,wind_speed_10m,wind_direction_10m,weather_code,is_day&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone="+(L.isCustom?"auto":"America%2FNew_York")+"&forecast_days=10")
+    .then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var h=d.hourly;return h.time.map(function(t,i){
+      var hr=+t.substring(11,13),nt=h.is_day?!h.is_day[i]:hr<7||hr>=18;
+      dark[t.substring(0,13)]=nt;
+      return{k:t.substring(0,13),t:rnd(h.temperature_2m[i]),dew:rnd(h.dew_point_2m[i]),pop:h.precipitation_probability[i]||0,wind:rnd(h.wind_speed_10m[i]),
+        dir:h.wind_direction_10m[i]==null?"":degToCard(h.wind_direction_10m[i]),icon:wmoIcon(h.weather_code[i],nt),sky:wmoDesc(h.weather_code[i])};
+    }).filter(function(x){return x.t!=null;});}).catch(function(){return [];});
+  var p=Promise.all([nws,om]).then(function(r){
+    if(!r[0].length&&!r[1].length)_hourly.key=null; // failed: try again on the next tap
+    r[0].forEach(function(h){if(dark[h.k]==null)dark[h.k]=!h.day;h.icon=h.img?nwsIcon(h.img,!dark[h.k]):"";});
+    return{nws:r[0],om:r[1],night:dark};
+  });
+  _hourly={key:key,at:Date.now(),p:p};
+  return p;
+}
+function pad2(n){return(n<10?"0":"")+n;}
+function dayHours(all,date){
+  var n=new Date(),today=n.toLocaleDateString("en-CA"),from=date+"T00",to=date+"T23",need=20;
+  if(date===today){
+    from=date+"T"+pad2(n.getHours());need=24-n.getHours();
+    if(need<12){ // late in the day: carry on into tomorrow so there is something to see
+      var e=new Date(n.getTime()+11*3600000);to=e.toLocaleDateString("en-CA")+"T"+pad2(e.getHours());need=12;
+    }
+  }
+  var pick=function(a){return a.filter(function(h){return h.k>=from&&h.k<=to;});},a=pick(all.nws),b=pick(all.om);
+  if(a.length>=need||a.length>=b.length&&a.length)return{h:a,src:"National Weather Service hourly forecast"};
+  return{h:b,src:"Open-Meteo hourly forecast. Days this far out are less certain"};
+}
+function hrLabel(k,long){var h=+k.substring(11,13);return(h%12||12)+(long?h<12?" AM":" PM":h<12?"a":"p");}
+
+function closeDay(){
+  var p=$("dayPanel");if(p)p.remove();
+  document.querySelectorAll(".ext-day[aria-expanded=true]").forEach(function(b){b.setAttribute("aria-expanded","false");b.removeAttribute("aria-controls");});
+  _dayOpen=null;
+}
+function placeDay(btn,p){ // after the last card on the same row
+  var last=btn,x=btn.nextElementSibling;
+  while(x){if(x!==p){if(Math.abs(x.offsetTop-btn.offsetTop)>4)break;last=x;}x=x.nextElementSibling;}
+  if(last.nextElementSibling!==p)last.after(p);
+}
+function toggleDay(btn){
+  var date=btn.dataset.date,same=_dayOpen===date;
+  closeDay();if(same)return;
+  _dayOpen=date;btn.setAttribute("aria-expanded","true");btn.setAttribute("aria-controls","dayPanel");
+  var p=document.createElement("div");p.id="dayPanel";p.className="day-panel";p.setAttribute("role","region");
+  var name=new Date(date+"T12:00:00").toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+  p.setAttribute("aria-label","Hourly forecast for "+name);
+  p.innerHTML='<div class="alm-ld"><div class="tsps-spinner"></div>Loading hourly forecast</div>';
+  placeDay(btn,p);
+  loadHourly().then(function(all){
+    if(_dayOpen!==date||!p.isConnected)return;
+    var d=dayHours(all,date);d.night=all.night;
+    if(d.h.length<2){p.innerHTML='<p class="day-none">The hourly forecast for '+name+' could not be loaded. Close this day and tap it again to retry.</p>';return;}
+    p._d=d;p._name=name;drawDay(p);
+  });
+}
+var _dayRz;
+window.addEventListener("resize",function(){clearTimeout(_dayRz);_dayRz=setTimeout(function(){
+  var p=$("dayPanel"),b=_dayOpen&&document.querySelector('.ext-day[data-date="'+_dayOpen+'"]');
+  if(p&&b){placeDay(b,p);if(p._d&&p._w!==p.clientWidth)drawDay(p);}
+},150);});
+
+function drawDay(p){
+  var H=p._d.h,n=H.length,night=p._d.night,cs=getComputedStyle(p),W=Math.max(240,p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight));
+  p._w=p.clientWidth;
+  var L=40,Rr=12,step=(W-L-Rr)/n,X=function(i){return L+step*(i+.5);},f=function(v){return v.toFixed(1);};
+  // panel tops and heights: icons, temperature, rain, wind, hours
+  var tT=58,tH=112,rT=tT+tH+34,rH=56,wT=rT+rH+34,wH=50,aY=wT+wH+34,HH=aY+6;
+  var vals=[];H.forEach(function(h){vals.push(h.t);if(h.dew!=null)vals.push(h.dew);});
+  var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),gs=hi-lo>45?20:hi-lo>18?10:5;
+  lo=Math.floor((lo-1)/gs)*gs;hi=Math.ceil((hi+2)/gs)*gs;
+  var Y=function(v){return tT+tH-(v-lo)/(hi-lo)*tH;};
+  var wm=Math.max(20,Math.ceil(Math.max.apply(null,H.map(function(h){return h.wind||0;}))/10)*10),Yw=function(v){return wT+wH-v/wm*wH;};
+  var every=step*3<34?6:3,o="",i;
+  function txt(x,y,t,c,a){return'<text x="'+f(x)+'" y="'+f(y)+'" class="'+(c||"")+'" text-anchor="'+(a||"middle")+'">'+t+'</text>';}
+  function grid(y,l){return'<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+f(y)+'" y2="'+f(y)+'" class="g"/>'+txt(L-6,y+4,l,"","end");}
+  // night shading
+  for(i=0;i<n;i++)if(night[H[i].k])o+='<rect x="'+f(L+step*i)+'" y="'+(tT-4)+'" width="'+f(step+.3)+'" height="'+(wT+wH-tT+4)+'" class="nt"/>';
+  // icons and hours
+  for(i=0;i<n;i++){var h0=+H[i].k.substring(11,13);if(h0%every===0){
+    if(X(i)>L+6&&X(i)<W-Rr-4)o+='<text x="'+f(X(i))+'" y="24" text-anchor="middle" class="ic">'+H[i].icon+'</text>';
+    o+=txt(X(i),aY,hrLabel(H[i].k));}}
+  // temperature and dew point
+  for(var g=lo;g<=hi;g+=gs)o+=grid(Y(g),g+"°");
+  if(lo<32&&hi>32&&gs>5)o+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+f(Y(32))+'" y2="'+f(Y(32))+'" class="fz"/>';
+  function path(key,fy){var d="",pen=false;H.forEach(function(h,i){if(h[key]==null){pen=false;return;}d+=(pen?"L":"M")+f(X(i))+" "+f(fy(h[key]));pen=true;});return d;}
+  o+='<path d="'+path("dew",Y)+'" class="ln dew"/><path d="'+path("t",Y)+'" class="ln tmp"/>';
+  if(lo<32&&hi>32&&gs>5){ // label the freezing line where the curves leave the most room
+    var best=null;
+    for(var fx=L+30;fx<=W-Rr-30;fx+=20){var gap=99;H.forEach(function(h,i){if(Math.abs(X(i)-fx)<44+step)[h.t,h.dew].forEach(function(v){if(v!=null)gap=Math.min(gap,Math.abs(Y(v)-Y(32)+8));});});if(!best||gap>best[1])best=[fx,gap];}
+    if(best[1]>10)o+=txt(best[0],Y(32)-4,"Freezing");
+  }
+  var mx=0,mn=0;H.forEach(function(h,i){if(h.t>H[mx].t)mx=i;if(h.t<H[mn].t)mn=i;});
+  (H[mx].t===H[mn].t?[mx]:[mx,mn]).forEach(function(q){o+='<circle cx="'+f(X(q))+'" cy="'+f(Y(H[q].t))+'" r="4" class="dot"/>'+txt(Math.min(W-Rr-12,Math.max(L+16,X(q))),Y(H[q].t)-9,H[q].t+"°","b");});
+  // chance of rain
+  [0,50,100].forEach(function(v){o+=grid(rT+rH-v/100*rH,v+"%");});
+  var bw=Math.max(2,Math.min(24,step-2));
+  H.forEach(function(h,i){if(h.pop>0){var bh=Math.max(1,h.pop/100*rH);o+='<path class="br" d="M'+f(X(i)-bw/2)+' '+f(rT+rH)+'v-'+f(Math.max(0,bh-3))+'q0 -3 3 -3h'+f(Math.max(0,bw-6))+'q3 0 3 3v'+f(Math.max(0,bh-3))+'z"/>';}});
+  // wind
+  [0,wm/2,wm].forEach(function(v){o+=grid(Yw(v),v);});
+  o+='<path d="'+path("wind",Yw)+'" class="ln wnd"/>';
+  for(i=0;i<n;i++)if(+H[i].k.substring(11,13)%every===0&&H[i].dir)o+=txt(X(i),wT+wH+15,H[i].dir,"b");
+  o+='<g class="cur" hidden><line y1="'+(tT-4)+'" y2="'+(wT+wH)+'"/><circle r="5" class="dot"/></g>';
+  var key=function(c,t){return'<span class="'+c+'"><i></i>'+t+'</span>';};
+  p.innerHTML='<div class="day-hd"><h3>'+p._name+'</h3><button type="button" class="hbtn" onclick="var b=document.querySelector(\'.ext-day[aria-expanded=true]\');closeDay();if(b)b.focus()">Close</button></div>'+
+    '<div class="day-read" aria-live="polite"></div>'+
+    '<div class="day-chart" tabindex="0" role="slider" aria-label="Hour" aria-valuemin="0" aria-valuemax="'+(n-1)+'" style="height:'+HH+'px">'+
+      '<svg width="'+f(W)+'" height="'+HH+'" aria-hidden="true">'+o+'</svg>'+
+      '<div class="day-t" style="top:33px">'+key("tmp","Temperature")+key("dew","Dew point")+'</div>'+
+      '<div class="day-t" style="top:'+(rT-23)+'px">Chance of rain or snow</div><div class="day-t" style="top:'+(wT-23)+'px">Wind, mph, and where it blows from</div></div>'+
+    '<details class="more"><summary>Show as a table</summary><div class="day-tbl"><table class="mo"><thead><tr><th scope="col">Hour</th><th scope="col">Temp</th><th scope="col">Dew pt</th><th scope="col">Rain</th><th scope="col">Wind</th></tr></thead><tbody>'+
+      H.map(function(h){return'<tr><th scope="row">'+hrLabel(h.k,1)+'</th><td>'+h.t+'°</td><td>'+(h.dew==null?"--":h.dew+"°")+'</td><td>'+h.pop+'%</td><td>'+(h.wind==null?"--":h.wind+" "+h.dir)+'</td></tr>';}).join("")+'</tbody></table></div></details>'+
+    '<p class="day-src">'+p._d.src+'.</p>';
+  var ch=p.querySelector(".day-chart"),cur=p.querySelector(".cur"),rd=p.querySelector(".day-read"),at=0;
+  function show(q,line){
+    at=Math.max(0,Math.min(n-1,q));var h=H[at];
+var c=function(v,l){return'<span><b>'+v+'</b> '+l+'</span>';};
+    rd.innerHTML='<div class="sky"><b>'+hrLabel(h.k,1)+'</b> '+h.icon+' '+escH(h.sky||"")+'</div><div class="nums">'+c(h.t+'°','temp')+c(h.dew==null?'--':h.dew+'°','dew point')+c(h.pop+'%','rain')+c(h.wind==null?'--':h.wind+' '+h.dir,'mph')+'</div>';
+    ch.setAttribute("aria-valuenow",at);ch.setAttribute("aria-valuetext",rd.textContent);
+    if(line){cur.removeAttribute("hidden");var l=cur.firstChild,c=cur.lastChild;l.setAttribute("x1",X(at));l.setAttribute("x2",X(at));c.setAttribute("cx",X(at));c.setAttribute("cy",Y(h.t));}
+  }
+  function from(e){show(Math.floor((e.clientX-ch.getBoundingClientRect().left-L)/step),true);}
+  ch.addEventListener("pointerdown",from);
+  ch.addEventListener("pointermove",from);
+  ch.addEventListener("keydown",function(e){
+    var q={ArrowRight:at+1,ArrowUp:at+1,ArrowLeft:at-1,ArrowDown:at-1,Home:0,End:n-1}[e.key];
+    if(q!=null){e.preventDefault();show(q,true);}
+  });
+  var noon=0;H.forEach(function(h,i){if(h.k.substring(11)==="12"&&i)noon=i;});
+  show(H[0].k.substring(11)==="00"?noon:0,true);
 }
 
 function fetchExtended(){
@@ -1296,18 +1474,19 @@ function fetchExtended(){
       var loVal=isToday?(obsLo!=="--"?obsLo:day.lo):day.lo;
       var loStr=loVal!==null?loVal+"°":"--";
       var bar=loVal!==null?buildRangeBar(day.hi,loVal,mn,mx):"";
-      h+='<div class="ext-day'+(isToday?" today":"")+'">'+
-        '<div class="ext-dow">'+dow+'</div>'+
-        '<div class="ext-date">'+date+'</div>'+
-        '<div class="ext-icon">'+icon+'</div>'+
-        '<div class="ext-desc">'+day.shortForecast+'</div>'+
-        '<div class="ext-temps"><span class="ext-hi">'+day.hi+'°</span><span class="ext-lo">'+loStr+'</span></div>'+
+      h+='<button type="button" class="ext-day'+(isToday?" today":"")+'" data-date="'+day.startTime.substring(0,10)+'" aria-expanded="false" onclick="toggleDay(this)">'+
+        '<span class="ext-dow">'+dow+'</span>'+
+        '<span class="ext-date">'+date+'</span>'+
+        '<span class="ext-icon">'+icon+'</span>'+
+        '<span class="ext-desc">'+day.shortForecast+'</span>'+
+        '<span class="ext-temps"><span class="ext-hi">'+day.hi+'°</span><span class="ext-lo">'+loStr+'</span></span>'+
         bar+
-        '<div class="ext-meta">'+(day.pop>10?'<span class="ext-pop">'+day.pop+'%</span>':'')+
-        '<span class="ext-wind">'+(day.windDir?day.windDir+' ':'')+day.windSpeed+'</span></div>'+
-        '</div>';
+        '<span class="ext-meta">'+(day.pop>10?'<span class="ext-pop">'+day.pop+'%</span>':'')+
+        '<span class="ext-wind">'+(day.windDir?day.windDir+' ':'')+day.windSpeed+'</span></span>'+
+        '</button>';
     });
-    grid.innerHTML=h;
+    var wasOpen=_dayOpen;_dayOpen=null;grid.innerHTML=h;
+    if(wasOpen){var again=grid.querySelector('[data-date="'+wasOpen+'"]');if(again)toggleDay(again);}
   });
 }
 
@@ -2668,7 +2847,7 @@ function fetchMicroclimate(){
   Promise.all([farmObs(),fetchRduLive()]).then(function(res){
     var farm=res[0],fx=farm&&farm.obs,fi=fx&&fx.imperial||{};
     var rwfTemp=condText(rnd(fi.temp)),rwfHumid=condText(fx?rnd(fx.humidity):null),rwfDewpt=condText(rnd(fi.dewpt)),rwfWind=condText(rnd(fi.windSpeed));
-    var rwfTitle=!farm?'Red Wolf Farm (offline)':farm.own?'Red Wolf Farm':'Neighbor '+escH(farm.name)+' <small>farm is offline</small>';
+    var rwfTitle=!farm?'Red Wolf Farm (offline)':farm.own?'Red Wolf Farm':'Neighbor '+escH(farm.name)+' <small style="font-size:12px">farm is offline</small>';
     function mcRow(lbl,a,b){return'<tr><th scope="row">'+lbl+'</th><td>'+a+'</td><td>'+b+'</td></tr>';}
     // Build live comparison section
     var html='<div class="mc-wrap">'+
