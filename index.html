@@ -3211,10 +3211,10 @@ function rktInitMaps(list){
       var traj=rktTrajFactor(orbit,padLat,padLon);
       var azDeg=rktDirToAz(traj.dir);
       // Center map slightly ahead of pad in trajectory direction
-      var offLat=padLat+(traj.dir.indexOf('N')>=0?3:(traj.dir.indexOf('S')>=0?-2:1));
+      var offLat=padLat+(traj.dir.indexOf('N')>=0?2:(traj.dir.indexOf('S')>=0?-2:1));
       var offLon=padLon+(traj.dir.indexOf('E')>=0?4:(traj.dir.indexOf('W')>=0?-4:2));
       var map=L.map(mapId,{center:[offLat,offLon],zoom:5,zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,keyboard:false,doubleClickZoom:false,touchZoom:false});
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{maxZoom:14}).addTo(map);
+      L.tileLayer('https://basemap.nationalmap.gov/arcgis/rest/services/USGSTopo/MapServer/tile/{z}/{y}/{x}',{maxZoom:14}).addTo(map);
       // Trajectory cone
       if(traj.dir!=='?'&&traj.dir!=='varies'){
         var cc=traj.factor>=0.8?'#9955ee':traj.factor>=0.4?'#ee8800':'#ee3333';
@@ -3463,7 +3463,7 @@ function rktRender(el,data){
     var c=l.rocket&&l.rocket.configuration;
     return'<div><div><strong>'+escH((l.mission&&l.mission.name)||l.name)+'</strong><span>'+escH((c&&(c.full_name||c.name))||'')+' · '+escH((l.pad.location&&l.pad.location.name||'').split(',')[0])+'</span></div><em>'+escH(netLabel(l))+'</em></div>';
   }).join('')+'</div>';
-  html+='<div class="rkt-note">Visibility estimates assume dark or twilight conditions — daytime launches are rarely visible.<br>T+ offsets are approximate based on distance to the pad. Look in the listed compass direction.<br>Map: © OpenStreetMap contributors, © CARTO · Launch data: Launch Library 2 (thespacedevs.com) · <button onclick="(function(){try{localStorage.removeItem(\''+RKT_CACHE_KEY+'\');}catch(e){}fetchRockets();})()" style="background:none;border:none;color:var(--cyan);font-size:11px;cursor:pointer;padding:0;font-family:inherit;letter-spacing:.3px;text-decoration:underline">↻ Refresh</button></div>';
+  html+='<div class="rkt-note">Visibility estimates assume dark or twilight conditions — daytime launches are rarely visible.<br>T+ offsets are approximate based on distance to the pad. Look in the listed compass direction.<br>Map: USGS The National Map · Launch data: Launch Library 2 (thespacedevs.com) · <button onclick="(function(){try{localStorage.removeItem(\''+RKT_CACHE_KEY+'\');}catch(e){}fetchRockets();})()" style="background:none;border:none;color:var(--cyan);font-size:11px;cursor:pointer;padding:0;font-family:inherit;letter-spacing:.3px;text-decoration:underline">↻ Refresh</button></div>';
   el.innerHTML=html;
   rktInitMaps(list);
 }
