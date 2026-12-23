@@ -2745,7 +2745,7 @@ function fetchMicroclimate(){
           mcRow("Humidity",rwfHumid+"%")+
           mcRow("Dew Point",rwfDewpt+"°F")+
           mcRow("Wind",rwfWind+" mph")+
-          ""+
+          (farm&&farm.own&&fi.pressure!=null?mcRow("Pressure",Number(fi.pressure).toFixed(2)+" inHg"):"")+
         '</div>'+
         '<div class="mc-vs">VS</div>'+
         '<div class="mc-col rdu">'+
