@@ -133,6 +133,25 @@ header{background:var(--off);border-bottom:3px solid var(--red);padding:10px 22p
 .ext-dow{font-size:13px;font-weight:700;color:var(--white);margin-bottom:2px}
 .ext-date{font-size:12px;color:var(--mu);margin-bottom:9px}
 .ext-icon{font-size:26px;margin-bottom:7px}
+.wxi{display:block;width:44px;height:38px;margin:0 auto;overflow:visible;fill:none;stroke-linecap:round;stroke-linejoin:round;--cd:#8e9bad;--cb:#6b788b}
+[data-theme=dark] .wxi{--cd:#b4bfce;--cb:#8391a5}
+.wxi .sn{fill:#f5a81c}.wxi .ry{stroke:#f5a81c;stroke-width:2.4;animation:wxSpin 16s linear infinite}
+.wxi .mn{fill:#8c9ad6;transform-origin:24px 20px;animation:wxRock 6s ease-in-out infinite}
+.wxi .cd{fill:var(--cd);stroke:var(--p1);stroke-width:1.5}.wxi .cb{fill:var(--cb);stroke:var(--p1);stroke-width:1.5}
+.wxi .df{animation:wxDrift 5s ease-in-out infinite}.wxi .df2{transform:translate(6px,0);animation:wxDrift2 7s ease-in-out infinite}
+.wxi .dr{stroke:#2b86e0;stroke-width:2.4;animation:wxFall 1.1s linear infinite}
+.wxi .fl{fill:#5aa9e6;animation:wxSnow 2.4s linear infinite}
+.wxi .bt{fill:#f5a81c;animation:wxBolt 3.2s linear infinite}
+.wxi .fg,.wxi .wd{stroke:var(--cd);stroke-width:2.6}.wxi .fg line{animation:wxDrift 4s ease-in-out infinite}.wxi .fg line+line{animation-direction:reverse}
+.wxi .wd path{stroke-dasharray:60;animation:wxGust 3s ease-in-out infinite}.wxi .wd path:nth-child(2){animation-delay:-1s}.wxi .wd path:nth-child(3){animation-delay:-2s}
+@keyframes wxSpin{to{transform:rotate(360deg)}}
+@keyframes wxRock{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes wxDrift{0%,100%{transform:translateX(-1.5px)}50%{transform:translateX(2px)}}
+@keyframes wxDrift2{0%,100%{transform:translateX(8px)}50%{transform:translateX(4px)}}
+@keyframes wxFall{0%{transform:translate(1.5px,-5px);opacity:0}25%,70%{opacity:1}100%{transform:translate(-1.5px,5px);opacity:0}}
+@keyframes wxSnow{0%{transform:translate(0,-5px);opacity:0}25%{transform:translate(1.5px,-1.5px);opacity:1}75%{transform:translate(-1.5px,3px);opacity:1}100%{transform:translate(0,7px);opacity:0}}
+@keyframes wxBolt{0%,52%,60%,68%,100%{opacity:1}56%,64%{opacity:.15}}
+@keyframes wxGust{0%{stroke-dashoffset:60}45%,75%{stroke-dashoffset:0}100%{stroke-dashoffset:-60}}
 .ext-desc{font-size:12px;color:var(--mu);margin-bottom:9px;line-height:1.5;min-height:32px}
 .ext-temps{display:flex;justify-content:center;gap:9px;align-items:baseline;margin-bottom:4px}
 .ext-hi{font-size:20px;font-weight:600;color:var(--white)}
@@ -518,15 +537,17 @@ header{background:var(--p1);border-bottom:0;padding:10px 18px;flex-wrap:nowrap;g
 .storm h3{font-size:15px;margin-bottom:3px}
 .storm-ing{margin-top:18px;padding-top:14px;border-top:1px solid var(--bd)}
 .storm-ing p{font-size:14px;max-width:75ch}
-.ing-bars{display:flex;align-items:flex-end;gap:2px;height:64px;margin-top:10px;border-bottom:1px solid var(--bd2)}
-.ing-bars i{flex:1;background:var(--c-cyan);opacity:.55;border-radius:2px 2px 0 0}.ing-bars i.pk{opacity:1;background:var(--c-orange)}
-.ing-ax{display:grid;grid-template-columns:repeat(4,1fr);font-size:12px;color:var(--mu);margin-top:4px}
-.storm-ing .ing-key{font-size:13px;color:var(--mu);margin-top:6px}
+.ing-key{display:flex;gap:16px;font-size:13px;margin-top:10px}.ing-key span{display:flex;align-items:center;gap:6px}.ing-key i{width:16px;height:3px;border-radius:2px;background:var(--k)}
+.fu{--k:var(--c-orange)}.wi{--k:var(--c-blue)}.mw{--k:var(--c-green)}
+.ing-now{font-size:15px;font-weight:700;margin:10px 0 8px}
+.day-chart .ln.fu,.day-chart .ln.wi,.day-chart .ln.mw{stroke:var(--k)}.day-chart .dot.fu,.day-chart .dot.wi,.day-chart .dot.mw{fill:var(--k)}
+.day-chart .ar{fill:var(--k);opacity:.16}
+.ing-t{right:0;justify-content:space-between;align-items:baseline;gap:8px}.ing-t em{font:12px var(--font);color:var(--mu)}
 .storm-sci{margin-top:16px;border-top:1px solid var(--bd)}
 .storm-sci summary{cursor:pointer;font-size:15px;font-weight:600;color:var(--c-cyan);padding:14px 0 6px}
 .storm-sci h3{margin:14px 0 4px}.storm-sci p{font-size:14px;line-height:1.6;max-width:75ch;margin-bottom:6px}
 .storm-sci a{color:var(--c-cyan)}
-.storm-sci ol{padding-left:20px;font-size:14px;line-height:1.6;max-width:75ch}.storm-sci li{margin:5px 0}
+.storm-sci ol{padding-left:20px;font-size:14px;line-height:1.6;max-width:75ch}.storm-sci li{margin:5px 0}.storm-sci ul{padding-left:20px;font-size:14px;line-height:1.6;max-width:75ch}
 .odds.catch td{width:62%}
 .storm-ing .more{border:0;margin:0}.storm-ing .more summary{padding:8px 0 0}
 .storm-foot{font-size:12px;color:var(--mu);margin-top:8px}
@@ -562,7 +583,9 @@ header{background:var(--p1);border-bottom:0;padding:10px 18px;flex-wrap:nowrap;g
 .day-chart .nt{fill:rgb(var(--ink)/.045)}
 .day-chart .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .day-chart .ln.tmp{stroke:var(--tmp);stroke-width:2.5}.day-chart .ln.dew{stroke:var(--dew)}.day-chart .ln.wnd{stroke:var(--mu)}
-.day-chart .br{fill:var(--c-cyan)}.day-chart .qa{fill:var(--c-cyan);opacity:.18}.day-chart .ln.qp{stroke:var(--c-cyan)}.day-chart .dot{fill:var(--tmp);stroke:var(--p1);stroke-width:2}
+.day-chart .br{fill:var(--c-cyan)}.day-chart .ln.qp{stroke:var(--c-green);stroke-width:2.5}.day-chart .dot{fill:var(--tmp);stroke:var(--p1);stroke-width:2}
+.day-chart .dot.dew{fill:var(--dew)}.day-chart .dot.qp{fill:var(--c-green)}.day-chart .dot.wnd{fill:var(--mu)}
+.day-chart .tg{fill:var(--p1);stroke:var(--bd2);stroke-width:1}
 .day-chart .cur line{stroke:var(--tx);stroke-width:1}
 .day-t{position:absolute;left:0;font-size:13px;font-weight:600;color:var(--tx);display:flex;gap:14px;pointer-events:none}
 .day-t span{display:flex;align-items:center;gap:6px}.day-t i{width:16px;height:3px;border-radius:2px}.day-t .tmp i{background:var(--tmp)}.day-t .dew i{background:var(--dew)}
@@ -659,7 +682,7 @@ footer p{line-height:1.7;font-size:13px;color:var(--mu)}footer a{color:var(--mu)
   .ext-day[aria-expanded=true]{box-shadow:none;border-color:transparent}
   .day-panel{border-width:0 0 1px;border-color:var(--bd);border-radius:0;padding:4px 0 14px}
   .ext-dow{grid-area:1/1;margin:0}.ext-date{grid-area:2/1;margin:0}
-  .ext-icon{grid-area:1/2/3/3;margin:0}
+  .ext-icon{grid-area:1/2/3/3;margin:0}.wxi{width:38px;height:33px;margin:0 0 0 -7px}
   .ext-desc{grid-area:1/3;margin:0;min-height:0;line-height:1.35}
   .ext-meta{grid-area:2/3;justify-content:flex-start;margin:2px 0 0}
   .ext-temps{grid-area:1/4/3/5;margin:0;gap:8px}.ext-lo{font-size:16px}.ext-range{display:none}
@@ -912,6 +935,23 @@ function wmoIcon(c,night){
   if(c<=86)return"🌨️";
   return"⛈️";
 }
+// Animated versions of the forecast icons. The words beside them carry the meaning.
+var WXI=(function(){
+  var cl=function(c,y){return'<path class="'+c+'" d="M14 '+(28+y)+'a7 7 0 0 1 .6-14A10 10 0 0 1 34 '+(12.5+y)+' 8 8 0 0 1 35 '+(28+y)+'z"/>';};
+  var sun=function(x,y,r){var a="";for(var i=0;i<8;i++)a+='<line x1="'+x+'" x2="'+x+'" y1="'+(y-r-3)+'" y2="'+(y-r-6.5)+'" transform="rotate('+i*45+' '+x+' '+y+')"/>';return'<g class="ry" style="transform-origin:'+x+'px '+y+'px">'+a+'</g><circle class="sn" cx="'+x+'" cy="'+y+'" r="'+r+'"/>';};
+  var drops=function(xs){return xs.map(function(x,i){return'<line class="dr" style="animation-delay:-'+(i*.37)+'s" x1="'+x+'" x2="'+(x-2)+'" y1="30" y2="36"/>';}).join("");};
+  var flakes=function(xs){return xs.map(function(x,i){return'<circle class="fl" style="animation-delay:-'+(i*.8)+'s" cx="'+x+'" cy="33" r="2"/>';}).join("");};
+  var moon='<path class="mn" d="M29 8a13 13 0 1 0 8 20 11 11 0 0 1-8-20z"/>';
+  return{
+    "☀️":sun(24,20,8),"🌙":moon,"🌤️":sun(32,13,6)+cl("cd df",4),"☁️":cl("cb df2",-4)+cl("cd df",3),
+    "🌧️":drops([16,24,32])+cl("cd",-1),"🌦️":sun(33,11,5.5)+drops([16,24,32])+cl("cd",-1),
+    "⛈️":drops([14,33])+'<path class="bt" d="M25 25l-6 8h4l-2 7 8-10h-4l2-5z"/>'+cl("cb",-1),
+    "❄️":flakes([15,24,33])+cl("cd",-1),"🌨️":flakes([15,33])+drops([24])+cl("cd",-1),
+    "🌫️":cl("cd",-4)+'<g class="fg"><line x1="9" x2="33" y1="30" y2="30"/><line x1="15" x2="40" y1="36" y2="36"/></g>',
+    "💨":'<g class="wd"><path d="M6 16h22a5 5 0 1 0-5-5"/><path d="M6 23h31a5 5 0 1 1-5 5"/><path d="M6 30h14a4 4 0 1 1-4 4"/></g>'
+  };
+})();
+function wxAnim(ic){return WXI[ic]?'<svg class="wxi" viewBox="0 0 48 42" aria-hidden="true" focusable="false">'+WXI[ic]+'</svg>':ic;}
 function deg2dir(d){var dirs=["N","NNE","NE","ENE","E","ESE","SE","SSE","S","SSW","SW","WSW","W","WNW","NW","NNW"];return dirs[Math.round(d/22.5)%16];}
 function uvLbl(v){return v<=2?"Low":v<=5?"Moderate":v<=7?"High":v<=10?"Very High":"Extreme";}
 
@@ -1260,8 +1300,8 @@ function loadHourly(){
         pop:p.probabilityOfPrecipitation&&p.probabilityOfPrecipitation.value||0,gust:gust[at]==null?null:Math.round(gust[at]*.621371),rain:rain[at]==null?null:rain[at]/25.4,dir:p.windDirection||"",
         img:p.icon,day:p.isDaytime,sky:p.shortForecast};
     });}).catch(function(){return [];});
-  var om=fetch("https://api.open-meteo.com/v1/forecast?latitude="+L.lat+"&longitude="+L.lon+"&hourly=temperature_2m,dew_point_2m,precipitation_probability,precipitation,wind_gusts_10m,wind_direction_10m,weather_code,is_day&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone="+(L.isCustom?"auto":"America%2FNew_York")+"&forecast_days=10")
-    .then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){var h=d.hourly;return h.time.map(function(t,i){
+  var om=omFetch("https://api.open-meteo.com/v1/forecast?latitude="+L.lat+"&longitude="+L.lon+"&hourly=temperature_2m,dew_point_2m,precipitation_probability,precipitation,wind_gusts_10m,wind_direction_10m,weather_code,is_day&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone="+(L.isCustom?"auto":"America%2FNew_York")+"&forecast_days=10")
+    .then(function(d){var h=d.hourly;return h.time.map(function(t,i){
       var hr=+t.substring(11,13),nt=h.is_day?!h.is_day[i]:hr<7||hr>=18;
       dark[t.substring(0,13)]=nt;
       return{k:t.substring(0,13),t:rnd(h.temperature_2m[i]),dew:rnd(h.dew_point_2m[i]),pop:h.precipitation_probability[i]||0,gust:rnd(h.wind_gusts_10m[i]),
@@ -1283,6 +1323,12 @@ function gridHours(layer,split){ // {start of hour: value}; amounts are shared e
     if(v.value!=null)for(var i=0;i<n;i++)out[t+i*3600000]=split?v.value/n:v.value;
   });
   return out;
+}
+function omFetch(url,tries){
+  return fetch(url).then(function(r){
+    if(r.status===429&&tries!==0)return new Promise(function(ok){setTimeout(ok,2000+Math.random()*2000);}).then(function(){return omFetch(url,(tries||3)-1);});
+    if(!r.ok)throw 0;return r.json();
+  });
 }
 function pad2(n){return(n<10?"0":"")+n;}
 function dayHours(all,date){
@@ -1338,7 +1384,24 @@ var _dayRz;
 window.addEventListener("resize",function(){clearTimeout(_dayRz);_dayRz=setTimeout(function(){
   var p=$("dayPanel"),b=_dayOpen&&document.querySelector('.ext-day[data-date="'+_dayOpen+'"]');
   if(p&&b){placeDay(b,p);if(p._d&&p._w!==p.clientWidth)drawDay(p);}
+  if(_ing.open&&$("ingBox")&&_ing.w!==$("ingBox").clientWidth)drawIng();
 },150);});
+
+// Value label beside the cursor, kept inside its own section of the chart
+function chartTag(x,y,t,W,top,bot){
+  var w=String(t).length*7+12,l=x+9+w>W?x-9-w:x+9,c=Math.max(top+9,Math.min(bot-9,y));
+  return'<rect x="'+l.toFixed(1)+'" y="'+(c-9).toFixed(1)+'" width="'+w+'" height="18" rx="4" class="tg"/><text x="'+(l+w/2).toFixed(1)+'" y="'+(c+4).toFixed(1)+'" text-anchor="middle" class="b">'+t+'</text>';
+}
+function chartDot(x,y,c){return'<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="4.5" class="dot '+c+'"/>';}
+// Pointer and keyboard control shared by the hourly charts
+function chartScrub(ch,n,L,step,get,show){
+  function from(e){show(Math.floor((e.clientX-ch.getBoundingClientRect().left-L)/step));}
+  ch.addEventListener("pointerdown",from);ch.addEventListener("pointermove",from);
+  ch.addEventListener("keydown",function(e){
+    var at=get(),q={ArrowRight:at+1,ArrowUp:at+1,ArrowLeft:at-1,ArrowDown:at-1,Home:0,End:n-1}[e.key];
+    if(q!=null){e.preventDefault();show(q);}
+  });
+}
 
 function drawDay(p){
   var H=p._d.h,n=H.length,night=p._d.night,cs=getComputedStyle(p),W=Math.max(240,p.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight));
@@ -1374,7 +1437,7 @@ function drawDay(p){
     for(var fx=L+30;fx<=W-Rr-30;fx+=20){var gap=99;H.forEach(function(h,i){if(Math.abs(X(i)-fx)<44+step)[h.t,h.dew].forEach(function(v){if(v!=null)gap=Math.min(gap,Math.abs(Y(v)-Y(32)+8));});if((i===mx||i===mn)&&Math.abs(X(i)-fx)<60)gap=Math.min(gap,Math.abs(Y(h.t)-Y(32)-5));});if(!best||gap>best[1])best=[fx,gap];}
     if(best[1]>10)o+=txt(best[0],Y(32)-4,"Freezing");
   }
-  (H[mx].t===H[mn].t?[mx]:[mx,mn]).forEach(function(q){o+='<circle cx="'+f(X(q))+'" cy="'+f(Y(H[q].t))+'" r="4" class="dot"/>'+txt(Math.min(W-Rr-12,Math.max(L+16,X(q))),Y(H[q].t)-9,H[q].t+"°","b");});
+  (H[mx].t===H[mn].t?[mx]:[mx,mn]).forEach(function(q){o+='<circle cx="'+f(X(q))+'" cy="'+f(Y(H[q].t))+'" r="4" class="dot"/>'+txt(Math.min(W-Rr-12,Math.max(L+16,X(q))),Y(H[q].t)-9,H[q].t+"°","b pk");});
   // chance of rain
   [0,50,100].forEach(function(v){o+=grid(rT+rH-v/100*rH,v+"%");});
   var bw=Math.max(2,Math.min(24,step-2));
@@ -1383,14 +1446,14 @@ function drawDay(p){
   if(qH>0){
     var qm=[.2,.5,1,2,3,4,6,8,10,15,20].filter(function(v){return v>=tot;})[0]||Math.ceil(tot),Yq=function(v){return qT+qH-v/qm*qH;};
     [0,qm/2,qm].forEach(function(v){o+=grid(Yq(v),+v.toFixed(2)+'"');});
-    var qd="M"+f(L)+" "+f(Yq(0));sofar.forEach(function(v,i){qd+="L"+f(L+step*(i+1))+" "+f(Yq(v));});
-    o+='<path d="'+qd+"V"+f(Yq(0))+'z" class="qa"/><path d="'+qd+'" class="ln qp"/>';
+    var qd="M"+f(L)+" "+f(Yq(0));sofar.forEach(function(v,i){qd+="L"+f(X(i))+" "+f(Yq(v));});
+    o+='<path d="'+qd+"H"+f(W-Rr)+'" class="ln qp"/>';
   }
   // gusts
   [0,wm/2,wm].forEach(function(v){o+=grid(Yw(v),v);});
   o+='<path d="'+path("gust",Yw)+'" class="ln wnd"/>';
   for(i=0;i<n;i++)if(+H[i].k.substring(11,13)%every===0&&H[i].dir)o+=txt(X(i),wT+wH+15,H[i].dir,"b");
-  o+='<g class="cur" hidden><line y1="'+(tT-4)+'" y2="'+(wT+wH)+'"/><circle r="5" class="dot"/></g>';
+  o+='<g class="cur"></g>';
   var key=function(c,t){return'<span class="'+c+'"><i></i>'+t+'</span>';};
   p.innerHTML='<div class="day-hd"><h3>'+p._name+'</h3><button type="button" class="hbtn" onclick="var b=document.querySelector(\'.ext-day[aria-expanded=true]\');closeDay();if(b)b.focus()">Close</button></div>'+
     '<div class="day-read" aria-live="polite"></div>'+
@@ -1402,22 +1465,27 @@ function drawDay(p){
       H.map(function(h,i){return'<tr><th scope="row">'+hrLabel(h.k,1)+'</th><td>'+h.t+'°</td><td>'+(h.dew==null?"--":h.dew+"°")+'</td><td>'+h.pop+'%</td><td>'+(hasQ?inch(sofar[i])+'"':"--")+'</td><td>'+(h.gust==null?"--":h.gust+" "+h.dir)+'</td></tr>';}).join("")+'</tbody></table></div></details>'+
     '<p class="day-src">'+p._d.src+'.</p>';
   var ch=p.querySelector(".day-chart"),cur=p.querySelector(".cur"),rd=p.querySelector(".day-read"),at=0;
-  function show(q,line){
-    at=Math.max(0,Math.min(n-1,q));var h=H[at];
-var c=function(v,l){return'<span><b>'+v+'</b> '+l+'</span>';};
+  function show(q){
+    at=Math.max(0,Math.min(n-1,q));var h=H[at],x=X(at),g='<line x1="'+f(x)+'" x2="'+f(x)+'" y1="'+(tT-4)+'" y2="'+(wT+wH)+'"/>';
+    var c=function(v,l){return'<span><b>'+v+'</b> '+l+'</span>';};
     rd.innerHTML='<div class="sky"><b>'+hrLabel(h.k,1)+'</b> '+h.icon+' '+escH(h.sky||"")+'</div><div class="nums">'+c(h.t+'°','temp')+c(h.dew==null?'--':h.dew+'°','dew point')+c(h.pop+'%','chance')+c(hasQ?inch(sofar[at])+'"':'--','rain so far')+c(h.gust==null?'--':h.gust,'gust '+h.dir)+'</div>';
     ch.setAttribute("aria-valuenow",at);ch.setAttribute("aria-valuetext",rd.textContent);
-    if(line){cur.removeAttribute("hidden");var l=cur.firstChild,c=cur.lastChild;l.setAttribute("x1",X(at));l.setAttribute("x2",X(at));c.setAttribute("cx",X(at));c.setAttribute("cy",Y(h.t));}
+    // temperature and dew point sit close together in damp air, so their labels are pushed apart
+    var y1=Y(h.t),y2=h.dew==null?null:Y(h.dew),m1=y1,m2=y2,bot=tT+tH;
+    if(y2!=null&&y2-y1<20){var m=Math.max(tT+19,Math.min(bot-19,(y1+y2)/2));m1=m-10;m2=m+10;}
+    if(y2!=null)g+=chartDot(x,y2,"dew");
+    g+=chartDot(x,y1,"tmp")+chartTag(x,m1,h.t+"°",W,tT,bot);
+    if(y2!=null)g+=chartTag(x,m2,"Dew "+h.dew+"°",W,tT,bot);
+    g+=chartTag(x,rT+rH-h.pop/100*rH,h.pop+"%",W,rT,rT+rH);
+    if(qH>0)g+=chartDot(x,Yq(sofar[at]),"qp")+chartTag(x,Yq(sofar[at]),inch(sofar[at])+'"',W,qT,qT+qH);
+    if(h.gust!=null)g+=chartDot(x,Yw(h.gust),"wnd")+chartTag(x,Yw(h.gust),h.gust+" mph",W,wT,wT+wH);
+    cur.innerHTML=g;
+    // hide the day's high and low labels while the cursor label is on top of them
+    ch.querySelectorAll(".pk").forEach(function(e){var d=e.getAttribute("x")-x;e.style.opacity=Math.abs(d)<75?0:1;});
   }
-  function from(e){show(Math.floor((e.clientX-ch.getBoundingClientRect().left-L)/step),true);}
-  ch.addEventListener("pointerdown",from);
-  ch.addEventListener("pointermove",from);
-  ch.addEventListener("keydown",function(e){
-    var q={ArrowRight:at+1,ArrowUp:at+1,ArrowLeft:at-1,ArrowDown:at-1,Home:0,End:n-1}[e.key];
-    if(q!=null){e.preventDefault();show(q,true);}
-  });
+  chartScrub(ch,n,L,step,function(){return at;},show);
   var noon=0;H.forEach(function(h,i){if(h.k.substring(11)==="12"&&i)noon=i;});
-  show(H[0].k.substring(11)==="00"?noon:0,true);
+  show(H[0].k.substring(11)==="00"?noon:0);
 }
 
 function fetchExtended(){
@@ -1503,14 +1571,14 @@ function fetchExtended(){
       var date=dt.toLocaleDateString("en-US",{month:"short",day:"numeric"});
       var isToday=date===todayDateStr;
       var dow=isToday?"Today":dt.toLocaleDateString("en-US",{weekday:"short"});
-      var icon=day.icon?nwsIcon(day.icon,true):wmoIcon(day.wmoCode);
+      var icon=day.shortForecast==="Sunny"?"☀️":day.icon?nwsIcon(day.icon,true):wmoIcon(day.wmoCode);
       var loVal=isToday?(obsLo!=="--"?obsLo:day.lo):day.lo;
       var loStr=loVal!==null?loVal+"°":"--";
       var bar=loVal!==null?buildRangeBar(day.hi,loVal,mn,mx):"";
       h+='<button type="button" class="ext-day'+(isToday?" today":"")+'" data-date="'+day.startTime.substring(0,10)+'" aria-expanded="false" onclick="toggleDay(this)">'+
         '<span class="ext-dow">'+dow+'</span>'+
         '<span class="ext-date">'+date+'</span>'+
-        '<span class="ext-icon">'+icon+'</span>'+
+        '<span class="ext-icon">'+wxAnim(icon)+'</span>'+
         '<span class="ext-desc">'+day.shortForecast+'</span>'+
         '<span class="ext-temps"><span class="ext-hi">'+day.hi+'°</span><span class="ext-lo">'+loStr+'</span></span>'+
         bar+
@@ -1578,16 +1646,81 @@ function spcCat(rows){
 }
 function spcProb(rows){if(!rows)return null;var m=0;rows.forEach(function(r){var v=parseFloat(r.label);if(v>m&&v<1)m=v;});return Math.round(m*100);}
 
-// Hourly storm fuel (CAPE) and wind shear (vector difference, 10 m to 500 hPa, about 0-6 km)
+// Hourly storm ingredients. Shear is the change in wind between two heights, as a vector:
+// deep = 10 m to 500 hPa (about 6 km), low = 10 m to 925 hPa (about 2,500 feet).
+function windDiff(a,p,b,q){
+  if([a,p,b,q].some(function(v){return v==null;}))return null;
+  var r=Math.PI/180;p*=r;q*=r;return Math.sqrt(Math.pow(a*Math.sin(p)-b*Math.sin(q),2)+Math.pow(a*Math.cos(p)-b*Math.cos(q),2));
+}
 function stormHours(d){
   if(!d||!d.hourly||!d.hourly.cape)return null;
-  var h=d.hourly,now=Date.now(),out=[],rad=Math.PI/180;
+  var h=d.hourly,now=Date.now(),out=[],get=function(k,i){return h[k]&&h[k][i]!=null?h[k][i]:null;};
   h.time.forEach(function(t,i){
-    var ms=new Date(t).getTime();if(ms<now-3600000||out.length>=24||h.cape[i]==null||h.wind_speed_500hPa[i]==null)return;
-    var a=h.wind_speed_500hPa[i],b=h.wind_speed_10m[i],p=h.wind_direction_500hPa[i]*rad,q=h.wind_direction_10m[i]*rad;
-    out.push({ms:ms,cape:h.cape[i],shear:Math.sqrt(Math.pow(a*Math.sin(p)-b*Math.sin(q),2)+Math.pow(a*Math.cos(p)-b*Math.cos(q),2))});
+    var ms=new Date(t).getTime(),deep=windDiff(get("wind_speed_500hPa",i),get("wind_direction_500hPa",i),get("wind_speed_10m",i),get("wind_direction_10m",i));
+    if(ms<now-3600000||out.length>=24||h.cape[i]==null||deep==null)return;
+    var t7=get("temperature_700hPa",i),t5=get("temperature_500hPa",i),z7=get("geopotential_height_700hPa",i),z5=get("geopotential_height_500hPa",i),
+      cin=get("convective_inhibition",i),pw=get("total_column_integrated_water_vapour",i);
+    out.push({ms:ms,cape:h.cape[i],shear:deep,cin:cin==null?null:Math.abs(cin),li:get("lifted_index",i),
+      lapse:t7==null||t5==null||z7==null||z5==null?null:(t7-t5)/1.8/((z5-z7)/1000),
+      // In the mountains the 925 hPa level is at or under the ground
+      low:d.elevation>450?null:windDiff(get("wind_speed_925hPa",i),get("wind_direction_925hPa",i),get("wind_speed_10m",i),get("wind_direction_10m",i)),
+      dew:get("dew_point_2m",i),pw:pw==null?null:pw/25.4});
   });
   return out.length?out:null;
+}
+// One chart section per ingredient. ref = dashed guide line.
+var ING=[
+  {k:"cape",n:"CAPE (storm fuel), J/kg",hint:"1,000+ is moderate",c:"fu",ref:1000,min:1000,fill:1,u:""},
+  {k:"cin",n:"CIN (the cap), J/kg",hint:"50+ holds storms back",c:"fu",ref:50,min:100,fill:1,u:""},
+  {k:"li",n:"Lifted index, °C",hint:"Below 0 is unstable",c:"fu",ref:0,dp:1,signed:1,u:"°C"},
+  {k:"lapse",n:"Lapse rate aloft, °C/km",hint:"6+ helps storms",c:"fu",ref:6,base:4,min:8,dp:1,u:""},
+  {k:"shear",n:"Deep shear, knots",hint:"35+ is strong",c:"wi",ref:35,min:50,u:" kt"},
+  {k:"low",n:"Low-level shear, knots",hint:"",c:"wi",min:30,u:" kt"},
+  {k:"dew",n:"Dew point, °F",hint:"",c:"mw",range:1,u:"°"},
+  {k:"pw",n:"Moisture overhead, inches",hint:"1.2+ is high",c:"mw",ref:1.2,min:2,dp:2,u:'"'}
+];
+var _ing={hours:null,open:false,ms:null};
+function ingVal(g,v){return v==null?"--":(g.dp?v.toFixed(g.dp):Math.round(v).toLocaleString("en-US")).replace(/^-(0(\.0+)?)$/,"$1")+g.u;}
+function drawIng(){
+  var box=$("ingBox"),H=_ing.hours;if(!box||!H||!box.clientWidth)return;
+  var G=ING.filter(function(g){return H.filter(function(h){return h[g.k]!=null;}).length>H.length/2;});
+  var n=H.length,W=box.clientWidth,L=44,Rr=12,step=(W-L-Rr)/n,ph=50,gap=36,T=24,f=function(v){return v.toFixed(1);};
+  var X=function(i){return L+step*(i+.5);},end=T+G.length*(ph+gap)-gap,HH=end+24,o="",ttl="",every=step*3<34?6:3;
+  _ing.w=W;
+  G.forEach(function(g,j){
+    var top=T+j*(ph+gap),v=H.map(function(h){return h[g.k];}).filter(function(x){return x!=null;}),mx=Math.max.apply(null,v),mn=Math.min.apply(null,v),lo=g.base||0,hi,ticks;
+    if(g.range){lo=Math.floor((mn-1)/10)*10;hi=Math.max(lo+20,Math.ceil((mx+1)/10)*10);}
+    else if(g.signed){lo=mn<0?-Math.max(4,Math.ceil(-mn/4)*4):-4;hi=Math.max(4,Math.ceil(mx/4)*4);}
+    else{
+      if(g.base&&mn<lo)lo=Math.floor(mn);
+      hi=g.min;if(mx>hi){var pw10=Math.pow(10,Math.floor(Math.log(mx)/Math.LN10));hi=[1,1.5,2,3,4,5,6,8,10].map(function(m){return m*pw10;}).filter(function(m){return m>=mx;})[0];}
+    }
+    ticks=g.signed?[lo,0,hi]:[lo,(lo+hi)/2,hi];
+    var Y=function(x){return top+ph-(x-lo)/(hi-lo)*ph;};g.Y=Y;g.top=top;
+    ticks.forEach(function(t){o+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+f(Y(t))+'" y2="'+f(Y(t))+'" class="g"/>'+(t===lo&&g.signed&&Y(lo)-Y(0)<13?'':'<text x="'+(L-6)+'" y="'+f(Y(t)+4)+'" text-anchor="end">'+(+t.toFixed(1)).toLocaleString("en-US")+'</text>');});
+    if(g.ref!=null&&g.ref>=lo&&g.ref<=hi)o+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+f(Y(g.ref))+'" y2="'+f(Y(g.ref))+'" class="fz"/>';
+    var d="",pen=false,x0=null,x1=null;
+    H.forEach(function(h,i){if(h[g.k]==null){pen=false;return;}if(x0==null)x0=X(i);x1=X(i);d+=(pen?"L":"M")+f(X(i))+" "+f(Y(h[g.k]));pen=true;});
+    if(g.fill&&v.length===n)o+='<path d="'+d+"L"+f(x1)+" "+f(Y(lo))+"L"+f(x0)+" "+f(Y(lo))+'z" class="ar '+g.c+'"/>';
+    o+='<path d="'+d+'" class="ln '+g.c+'"/>';
+    ttl+='<div class="day-t ing-t" style="top:'+(top-24)+'px">'+g.n+(g.hint?'<em>'+g.hint+'</em>':'')+'</div>';
+  });
+  H.forEach(function(h,i){var hr=new Date(h.ms).getHours();if(hr%every===0)o+='<text x="'+f(X(i))+'" y="'+(end+18)+'" text-anchor="middle">'+(hr%12||12)+(hr<12?"a":"p")+'</text>';});
+  box.innerHTML='<div class="ing-now" aria-live="polite"></div><div class="day-chart" tabindex="0" role="slider" aria-label="Hour" aria-valuemin="0" aria-valuemax="'+(n-1)+'" style="height:'+HH+'px"><svg width="'+f(W)+'" height="'+HH+'" aria-hidden="true">'+o+'<g class="cur"></g></svg>'+ttl+'</div>'+
+    '<details class="more"><summary>Show as a table</summary><div class="day-tbl" tabindex="0" role="region" aria-label="Storm ingredients by hour"><table class="mo"><thead><tr><th scope="col">Hour</th>'+G.map(function(g){return'<th scope="col">'+g.n.replace(/ \(.*?\)|,.*$/g,"")+'</th>';}).join("")+'</tr></thead><tbody>'+
+    H.map(function(h){return'<tr><th scope="row">'+hourName(h.ms)+'</th>'+G.map(function(g){return'<td>'+ingVal(g,h[g.k])+'</td>';}).join("")+'</tr>';}).join("")+'</tbody></table></div></details>';
+  var ch=box.querySelector(".day-chart"),cur=box.querySelector(".cur"),now=box.querySelector(".ing-now"),at=0;
+  function show(q){
+    at=Math.max(0,Math.min(n-1,q));var h=H[at],x=X(at),t=new Date(h.ms).toLocaleString("en-US",{weekday:"long",hour:"numeric"});_ing.ms=h.ms;
+    now.textContent=t;
+    cur.innerHTML='<line x1="'+f(x)+'" x2="'+f(x)+'" y1="'+(T-4)+'" y2="'+end+'"/>'+G.map(function(g){
+      var v=h[g.k];return v==null?"":chartDot(x,g.Y(v),g.c)+chartTag(x,g.Y(v),ingVal(g,v),W,g.top,g.top+ph);}).join("");
+    ch.setAttribute("aria-valuenow",at);ch.setAttribute("aria-valuetext",t+". "+G.map(function(g){return g.n.replace(/,.*$/,"")+" "+ingVal(g,h[g.k]);}).join(", "));
+  }
+  chartScrub(ch,n,L,step,function(){return at;},show);
+  var start=0,pk=stormSetup(H).pk;
+  H.forEach(function(h,i){if(_ing.ms!=null?h.ms===_ing.ms:pk.cape>=100&&h===pk)start=i;});
+  show(start);
 }
 function hourName(ms){return new Date(ms).toLocaleTimeString("en-US",{hour:"numeric"});}
 function stormSetup(hrs){
@@ -1675,12 +1808,10 @@ function tsps_render(d){
 
   var ing="";
   if(d.hours){
-    var st=stormSetup(d.hours),top=Math.max(1000,st.pk.cape);
-    ing='<div class="storm-ing"><h3>Storm ingredients, next 24 hours</h3><p>'+st.txt+'</p>'+
-      '<details class="more"><summary>Hour by hour</summary><div class="ing-bars" role="img" aria-label="Storm fuel by hour, peaking at '+Math.round(st.pk.cape)+' joules per kilogram around '+hourName(st.pk.ms)+'">'+
-      d.hours.map(function(h){return'<i class="'+(h===st.pk&&h.cape>=100?'pk':'')+'" style="height:'+Math.max(2,h.cape/top*100).toFixed(0)+'%" title="'+hourName(h.ms)+': fuel '+Math.round(h.cape)+' J/kg, shear '+Math.round(h.shear)+' kt"></i>';}).join("")+'</div>'+
-      '<div class="ing-ax">'+[0,6,12,18].map(function(i){return d.hours[i]?'<span>'+hourName(d.hours[i].ms)+'</span>':'';}).join("")+'</div>'+
-      '<p class="ing-key">Bars show fuel (CAPE); full height is '+Math.round(top).toLocaleString("en-US")+' J/kg. At the peak: '+Math.round(st.pk.cape)+' J/kg and '+Math.round(st.pk.shear)+' kt of shear.</p></details></div>';
+    _ing.hours=d.hours;
+    ing='<div class="storm-ing"><h3>Storm ingredients, next 24 hours</h3><p>'+stormSetup(d.hours).txt+'</p>'+
+      '<details class="more" id="ingMore"'+(_ing.open?' open':'')+'><summary>Hour by hour</summary><div class="ing-key"><span class="fu"><i></i>Instability</span><span class="wi"><i></i>Wind</span><span class="mw"><i></i>Moisture</span></div><div id="ingBox"></div>'+
+      '<p class="day-src">Open-Meteo model forecast. Dashed lines mark the levels named beside each chart.</p></details></div>';
   }
 
   $("tspsContent").innerHTML=
@@ -1698,11 +1829,13 @@ function tsps_render(d){
       '<h3>What it still misses</h3><p>23 of the 225 severe days had no flag at all, so keep warnings turned on. Catching more days also means more false alarms: Tuffy flags about 1 day in 5, and most flagged days stay quiet.</p>'+
       '<p>Storm reports are not perfect. Crowded areas report more damage than rural ones, and Enhanced or higher days are too rare here for a firm number.</p>'+
       '<h3>The ingredients</h3><p>Severe storms need rising air with fuel (CAPE) and winds that change with height (shear). Shear of about 35 knots over the lowest 6 km is strong. NC State researchers found that Southeast storms can turn severe with CAPE of 500 J/kg or less when shear is that strong, mostly in the cool season and overnight. The hourly chart is a model forecast and helps with timing. It does not change the rating.</p>'+
-      '<p class="storm-src">Sources: <a href="https://www.spc.noaa.gov/products/outlook/day1otlk.html" target="_blank" rel="noopener">SPC outlook</a>, <a href="https://www.spc.noaa.gov/misc/SPC_probotlk_info.html" target="_blank" rel="noopener">what SPC probabilities mean</a>, <a href="https://mesonet.agron.iastate.edu/lsr/" target="_blank" rel="noopener">storm reports and balloon data (Iowa State)</a>, <a href="https://ams.confex.com/ams/26SLS/webprogram/Manuscript/Paper211503/sherburn_sls_paper_112012.pdf" target="_blank" rel="noopener">Sherburn, NC State (PDF)</a></p>'+
+      '<ul class="ing-list"><li><b>CAPE</b> is the energy available to rising air.</li><li><b>CIN</b> is the lid that holds storms down until something breaks it.</li><li><b>Lifted index</b> compares rising air with its surroundings about 18,000 feet up. Negative means the rising air is warmer, so it keeps going.</li><li><b>Lapse rate</b> is how fast it gets colder with height, from about 10,000 to 18,000 feet. Faster is less stable.</li><li><b>Deep shear</b> helps storms organize and last. <b>Low-level shear</b>, in the lowest 2,500 feet or so, matters for tornadoes.</li><li><b>Dew point</b> and <b>moisture overhead</b> show how much water vapor storms can use.</li></ul>'+
+      '<p class="storm-src">Sources: <a href="https://www.spc.noaa.gov/products/outlook/day1otlk.html" target="_blank" rel="noopener">SPC outlook</a>, <a href="https://www.spc.noaa.gov/misc/SPC_probotlk_info.html" target="_blank" rel="noopener">what SPC probabilities mean</a>, <a href="https://mesonet.agron.iastate.edu/lsr/" target="_blank" rel="noopener">storm reports and balloon data (Iowa State)</a>, <a href="https://ams.confex.com/ams/26SLS/webprogram/Manuscript/Paper211503/sherburn_sls_paper_112012.pdf" target="_blank" rel="noopener">Sherburn, NC State (PDF)</a>, <a href="https://www.weather.gov/akq/SevereParameters" target="_blank" rel="noopener">NWS severe weather thresholds</a></p>'+
     '</details>'+
     '<p class="storm-foot">'+(c1&&c1.at?'SPC outlook issued '+clockStr(c1.at)+'. ':'')+'Checked '+clockStr(new Date())+'.'+(!custom&&d.balloon?' Morning balloon: '+Math.round(d.balloon.cape)+' J/kg of fuel, '+Math.round(d.balloon.pw)+' mm of moisture.':!custom&&quiet?' The morning balloon is not in yet.':'')+'</p>';
   var vid=document.querySelector(".storm-wolf video");
   if(vid&&!wxReduceMotion()){vid.muted=true;var pl=vid.play();if(pl&&pl.catch)pl.catch(function(){});}
+  if($("ingMore")){$("ingMore").addEventListener("toggle",function(){_ing.open=this.open;if(this.open)drawIng();});if(_ing.open)drawIng();}
   $("stormSci").addEventListener("toggle",function(){tspsState.more=this.open;});
   tspsState.forecasts=d.days;
 }
@@ -1711,8 +1844,14 @@ var _tspsSeq=0;
 function tsps_refresh(){
   var seq=++_tspsSeq,none=function(){return null;};
   if(!tspsState.forecasts.length)$("tspsContent").innerHTML='<div class="tsps-ld"><div class="tsps-spinner"></div><p>Checking the storm outlook</p></div>';
-  var ing=fetch("https://api.open-meteo.com/v1/forecast?latitude="+TSPS_CFG.lat+"&longitude="+TSPS_CFG.lon+"&hourly=cape,wind_speed_500hPa,wind_direction_500hPa,wind_speed_10m,wind_direction_10m&wind_speed_unit=kn&timezone="+(siteGetLoc().isCustom?"auto":"America%2FNew_York")+"&forecast_days=3")
-    .then(function(r){return r.ok?r.json():null;}).catch(none);
+  // The model updates hourly at most, so keep it for 30 minutes instead of asking on every 5-minute check
+  var key=TSPS_CFG.lat+","+TSPS_CFG.lon;
+  if(!_ing.p||_ing.key!==key||Date.now()-_ing.at>1800000){
+    _ing.key=key;_ing.at=Date.now();
+    _ing.p=omFetch("https://api.open-meteo.com/v1/forecast?latitude="+TSPS_CFG.lat+"&longitude="+TSPS_CFG.lon+"&hourly=cape,convective_inhibition,lifted_index,total_column_integrated_water_vapour,dew_point_2m,temperature_700hPa,temperature_500hPa,geopotential_height_700hPa,geopotential_height_500hPa,wind_speed_10m,wind_direction_10m,wind_speed_925hPa,wind_direction_925hPa,wind_speed_500hPa,wind_direction_500hPa&wind_speed_unit=kn&temperature_unit=fahrenheit&timezone="+(siteGetLoc().isCustom?"auto":"America%2FNew_York")+"&forecast_days=3")
+      .catch(function(){_ing.p=null;return null;});
+  }
+  var ing=_ing.p;
   var al=fetch("https://api.weather.gov/alerts/active?point="+TSPS_CFG.lat+","+TSPS_CFG.lon).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){return d.features||[];}).catch(none);
   Promise.all([al,ing].concat([1,9,17,3,5,7].map(spcLayer),[siteGetLoc().isCustom?null:morningBalloon()])).then(function(r){
     if(seq!==_tspsSeq)return;
