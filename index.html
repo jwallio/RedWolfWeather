@@ -1149,6 +1149,7 @@ function feelsLike(imp){
 // Resolves to {own:bool,name,obs} or null. Readings over 90 minutes old don't count.
 var MAIN_STATION="KNCRALEI1554";
 var FARM_FALLBACK=["KNCRALEI381","KNCRALEI1276","KNCRALEI828"];
+var BAD_GAUGE=["KNCRALEI828"]; // reported 0.00 all week, including a day its neighbors measured about an inch
 function wuCurrent(id){
   return fetch("https://api.weather.com/v2/pws/observations/current?stationId="+id+"&format=json&units=e&apiKey="+WU_COMMUNITY_KEY)
     .then(function(r){return r.status===200?r.json():null;})
@@ -1159,7 +1160,7 @@ function farmObs(){
   return Promise.all([MAIN_STATION].concat(FARM_FALLBACK).map(wuCurrent)).then(function(r){
     for(var i=0;i<r.length;i++)if(r[i]){
       var st=PWS_STATIONS.filter(function(s){return s.id===r[i].stationID;})[0];
-      return{own:i===0,name:st?st.name+" ("+st.id+")":r[i].stationID,obs:r[i],rain:i===0&&r[2]?r[2].imperial.precipTotal:null};
+      return{own:i===0,name:st?st.name+" ("+st.id+")":r[i].stationID,obs:r[i]};
     }
     return null;
   });
@@ -1193,8 +1194,8 @@ function fetchConditions(){
       // Only the farm's own pressure is used. KNCRALEI381 is not adjusted to sea level (reads ~0.28 inHg low),
       // so fill-in stations keep the sea-level model value.
       if(farm.own&&imp.pressure!=null)o.pres=Number(imp.pressure).toFixed(2);
-      // With the farm online, rain comes from KNCRALEI1276, as before
-      var rain=farm.rain!=null?farm.rain:imp.precipTotal;o.prec=rain!=null?Number(rain).toFixed(2):null;
+      // Rain comes from the same station as everything else, unless its gauge is known to be broken
+      var rain=BAD_GAUGE.indexOf(x.stationID)<0?imp.precipTotal:omRain;o.prec=rain!=null?Number(rain).toFixed(2):null;
       o.updated=x.stationID+" · observed "+clockStr(new Date(x.epoch*1000));
       if(!farm.own)o.note="Red Wolf Farm's station is offline. Showing neighboring station "+farm.name+".";
     }else{
