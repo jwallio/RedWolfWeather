@@ -682,7 +682,7 @@ footer p{line-height:1.7;font-size:13px;color:var(--mu)}footer a{color:var(--mu)
   .ext-day[aria-expanded=true]{box-shadow:none;border-color:transparent}
   .day-panel{border-width:0 0 1px;border-color:var(--bd);border-radius:0;padding:4px 0 14px}
   .ext-dow{grid-area:1/1;margin:0}.ext-date{grid-area:2/1;margin:0}
-  .ext-icon{grid-area:1/2/3/3;margin:0}.wxi{width:38px;height:33px;margin:0 0 0 -7px}
+  .ext-icon{grid-area:1/2/3/3;margin:0}.ext-icon .wxi{width:38px;height:33px;margin:0 0 0 -7px}
   .ext-desc{grid-area:1/3;margin:0;min-height:0;line-height:1.35}
   .ext-meta{grid-area:2/3;justify-content:flex-start;margin:2px 0 0}
   .ext-temps{grid-area:1/4/3/5;margin:0;gap:8px}.ext-lo{font-size:16px}.ext-range{display:none}
@@ -1233,7 +1233,7 @@ function buildHourly(h){
     var rain=(h.precipitation||[])[i]||0;
     var wdStr=wd!=null?degToCard(wd)+' ':'';
     var rainHtml=rain>=0.01?'<div class="hr-rain">💧 '+rain.toFixed(2)+'"</div>':'';
-    b.innerHTML='<div class="hr-t">'+lbl+'</div><div class="hr-i">'+wmoIcon(h.weather_code[i],night)+'</div><div class="hr-v">'+Math.round(h.temperature_2m[i])+'°</div>'+(pp>0?'<div class="hr-p">'+pp+'%</div>':'')+rainHtml+'<div class="hr-wind">'+wdStr+ws+' mph</div>';
+    b.innerHTML='<div class="hr-t">'+lbl+'</div><div class="hr-i">'+wxAnim(wmoIcon(h.weather_code[i],night))+'</div><div class="hr-v">'+Math.round(h.temperature_2m[i])+'°</div>'+(pp>0?'<div class="hr-p">'+pp+'%</div>':'')+rainHtml+'<div class="hr-wind">'+wdStr+ws+' mph</div>';
     row.appendChild(b);cnt++;
   }
 }
