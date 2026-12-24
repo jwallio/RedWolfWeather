@@ -223,7 +223,6 @@ header{background:var(--off);border-bottom:3px solid var(--red);padding:10px 22p
 .acc-hdr em{color:var(--mu);font-style:normal;font-weight:500;font-size:12px;}
 .acc-score-row{display:flex;flex-wrap:nowrap;gap:12px;margin-bottom:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}
 .acc-score-card{background:var(--p2);border:1px solid var(--bd);border-radius:4px;padding:16px;text-align:center;min-width:130px;flex:1 1 130px;cursor:pointer}
-.acc-score-card.acc-lead-active{border-top-color:var(--gold)!important;box-shadow:0 0 0 1px var(--gold)}
 .acc-score-lbl{font-size:12px;font-weight:700;color:var(--red);margin-bottom:8px}
 .acc-score-val{font-size:32px;font-weight:300;color:var(--white);line-height:1}
 .acc-score-val.good{color:var(--green)}
@@ -232,28 +231,24 @@ header{background:var(--off);border-bottom:3px solid var(--red);padding:10px 22p
 .acc-score-sub{font-size:12px;color:var(--mu);margin-top:5px;line-height:1.5}
 .acc-score-err{font-size:12px;color:var(--mu2);margin-top:3px}
 /* Yesterday special card */
-.acc-yesterday-card{border-top-color:var(--gold)!important}
-.acc-yday-delta{font-size:38px;font-weight:700;line-height:1;margin:4px 0 2px;letter-spacing:-1px}
-.acc-yday-dir{font-size:12px;font-weight:700;margin-bottom:8px}
-.acc-yday-avg{font-size:12px;color:var(--mu);margin-bottom:5px;line-height:1.6}
-.acc-yday-breakdown{font-size:12px;font-weight:600;display:flex;justify-content:center;gap:8px;align-items:center}
-.acc-yday-sep{color:var(--mu2);font-size:12px}
-.acc-key{font-size:12px;color:var(--mu2);text-align:center;margin-bottom:14px;padding:8px 12px;background:var(--p2);border:1px solid var(--bd);border-radius:3px}
-.acc-key strong{color:var(--mu)}
 .acc-log-hdr{display:grid;grid-template-columns:1.8fr 1fr 1fr 1.3fr;gap:4px;padding:10px 16px;background:var(--p1);border-bottom:1px solid var(--bd);font-size:12px;font-weight:700;color:var(--red);}
 .acc-log-row{display:grid;grid-template-columns:1.8fr 1fr 1fr 1.3fr;gap:4px;padding:9px 16px;border-bottom:1px solid rgb(var(--ink)/0.064);font-size:12px;color:var(--white);align-items:center;cursor:pointer;transition:background .12s}
 .acc-log-row:hover{background:rgba(255,255,255,0.05)}
-.acc-day-detail{border-bottom:1px solid rgb(var(--ink)/0.064);background:var(--p1);padding:10px 16px;display:none}
-.acc-day-detail.open{display:block}
-.acc-leads-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.acc-lead-chip{background:var(--p2);border:1px solid var(--bd);border-top:2px solid var(--red);border-radius:4px;padding:8px 10px;min-width:90px;flex:1 1 90px;text-align:center}
-.acc-lead-chip-lbl{font-size:12px;font-weight:700;color:var(--red);margin-bottom:4px}
-.acc-lead-chip-val{font-size:12px;color:var(--white)}
-.acc-lead-chip-err{font-size:12px;font-weight:700;margin-top:3px}
 .acc-date{font-size:12px;color:var(--mu);font-weight:600}
 .acc-hilostack{display:flex;flex-direction:column;gap:2px;font-size:12px}
 .acc-hilostack span{display:flex;align-items:baseline;gap:3px}
 .acc-hilostack .acc-sublbl{font-size:12px;color:var(--mu);font-weight:700;min-width:14px}
+h2.acc-hdr{display:flex;align-items:center}
+.acc-sum{font-size:16px;max-width:60ch;margin-bottom:12px}.acc-h3{font-size:16px;margin-top:22px}.acc-lean{margin:2px 0 0}
+.acc-leads button{display:grid;grid-template-columns:104px 1fr 44px 96px;gap:10px;align-items:center;width:100%;padding:9px 10px;font:inherit;font-size:14px;color:var(--tx);background:none;border:1px solid transparent;border-radius:8px;text-align:left;cursor:pointer}
+.acc-leads button:hover{background:var(--p2)}.acc-leads button[aria-pressed=true]{background:var(--p2);border-color:var(--c-blue)}
+.acc-leads b{text-align:right}.al-b{height:10px;border-radius:5px;background:var(--bd)}.al-b i{display:block;height:100%;border-radius:5px;background:var(--c-blue)}.al-p{color:var(--mu);font-size:13px;text-align:right}
+#accBox{--tmp:#c2500a;--dew:#1f6fc4}[data-theme=dark] #accBox{--tmp:#e07b3c;--dew:#3d8fe0}
+.ing-key .ac{--k:var(--tmp)}.ing-key .fo{--k:var(--dew)}.ing-now small{display:block;font-size:14px;font-weight:400;color:var(--mu)}
+.acc-bust{font-size:14px;margin-top:14px;padding:12px 14px;background:var(--tint-red);border-radius:8px}
+.acc-list details{border-top:1px solid var(--bd)}.acc-list summary{display:grid;grid-template-columns:1.2fr 1fr 1fr 62px;gap:8px;align-items:center;padding:10px 2px;font-size:14px;cursor:pointer;list-style:none}
+.acc-list summary::-webkit-details-marker{display:none}.acc-list summary small{display:block;font-size:12px;color:var(--mu)}.acc-list .ad-d{font-weight:600}.acc-list .acc-badge{text-align:center}.acc-list details[open]{padding-bottom:10px}
+.acc-more{margin-top:12px}
 .acc-badge{font-size:12px;font-weight:700;padding:3px 8px;border-radius:3px;display:inline-block}
 .acc-badge.hit{background:rgba(0,212,74,.15);color:var(--green)}
 .acc-badge.close{background:rgba(255,204,0,.15);color:var(--yellow)}
@@ -688,6 +683,7 @@ footer p{line-height:1.7;font-size:13px;color:var(--mu)}footer a{color:var(--mu)
   .ext-temps{grid-area:1/4/3/5;margin:0;gap:8px}.ext-lo{font-size:16px}.ext-range{display:none}
   .pws-grid{grid-template-columns:repeat(3,1fr);gap:6px}.pws-stat{padding:8px 4px}
   .st-head,.st-row{grid-template-columns:1fr 44px 54px 52px 12px;gap:6px;padding:11px 12px;font-size:14px}
+  .acc-leads button{grid-template-columns:86px 1fr 38px 82px;gap:8px;padding:9px 8px;font-size:13px}.al-p{font-size:12px}.acc-list summary{grid-template-columns:1.25fr 1fr 1fr 52px;gap:6px;font-size:13px}.acc-list summary>span{white-space:nowrap}.acc-badge{padding:3px 6px}
   .cmp th,.cmp td{padding:9px 10px}.mo th,.mo td{padding:9px 5px;font-size:14px}.mo thead th{font-size:12px}
   .alm-card,.sun-card{padding:14px}
   .sun-stats{gap:6px}.sun-stat{padding:10px 4px}.sun-stat-val{font-size:16px;white-space:nowrap}
@@ -705,7 +701,7 @@ footer p{line-height:1.7;font-size:13px;color:var(--mu)}footer a{color:var(--mu)
 
 <!-- TOOLTIPS -->
 <div class="tip-overlay" id="tipForecast" role="dialog" aria-modal="true" aria-labelledby="tipForecastT"><div class="tip-panel"><button class="tip-close" aria-label="Close" onclick="closeTip('tipForecast')">&times;</button><div class="tip-title" id="tipForecastT">Reading the 10-day forecast</div><div class="tip-body"><div class="tip-label">Hourly charts</div>Tap a day to open them, then slide across the charts to read any hour. The first 6 or 7 days use the National Weather Service hourly forecast. Later days use Open-Meteo and are less certain. Rain totals add up from the first hour shown, and snow counts as the water it melts to. The low on each card is for the night before, so an evening cold front can take the chart below it.<div class="tip-divider"></div><div class="tip-label">Temperature Range Bar</div>Each bar spans <strong style="color:var(--c-blue)">Low</strong> to <strong style="color:var(--c-orange)">High</strong>, positioned relative to the full 10 days. Each day's low is its early-morning low, so tonight's low appears on tomorrow's card.<div class="tip-divider"></div><div class="tip-color-row"><div class="tip-swatch" style="background:#ff6600"></div><strong>Orange</strong> 80F+</div><div class="tip-color-row"><div class="tip-swatch" style="background:#ffcc00"></div><strong>Yellow</strong> 60-79F</div><div class="tip-color-row"><div class="tip-swatch" style="background:#4488ff"></div><strong>Blue</strong> Below 60F</div></div></div></div>
-<div class="tip-overlay" id="tipAccuracy" role="dialog" aria-modal="true" aria-labelledby="tipAccuracyT"><div class="tip-panel"><button class="tip-close" aria-label="Close" onclick="closeTip('tipAccuracy')">&times;</button><div class="tip-title" id="tipAccuracyT">Gainey's forecast accountability</div><div class="tip-body"><div class="tip-color-row"><div class="tip-swatch" style="background:#00d44a"></div><strong>HIT</strong> — Hi &amp; Lo both within 1° of actual</div><div class="tip-color-row"><div class="tip-swatch" style="background:#FFD700"></div><strong>CLOSE</strong> — Average error 2–4°</div><div class="tip-color-row"><div class="tip-swatch" style="background:#ef4444"></div><strong>MISS</strong> — Average error 5°+</div><div class="tip-divider"></div><div class="tip-label">Lead-Time Cards</div>Each card shows NWS accuracy for forecasts made <strong>N days before</strong> the target date. 1-Day Out = next-day forecast; 5-Day Out = five days ahead. Accuracy naturally decreases with lead time.<div class="tip-divider"></div><div class="tip-label">Methodology</div>At <strong>8 PM</strong> each evening, forecasts are recorded for all 5 upcoming days from NWS Raleigh. Actuals are the observed <strong>high &amp; low from NWS KRDU</strong> station data.</div></div></div>
+<div class="tip-overlay" id="tipAccuracy" role="dialog" aria-modal="true" aria-labelledby="tipAccuracyT"><div class="tip-panel"><button class="tip-close" aria-label="Close" onclick="closeTip('tipAccuracy')">&times;</button><div class="tip-title" id="tipAccuracyT">Gainey's forecast accountability</div><div class="tip-body">This grades the official National Weather Service forecast for RDU Airport against what happened.<div class="tip-divider"></div><div class="tip-label">Grades</div><strong>Hit:</strong> high and low both within 1°.<br><strong>Close:</strong> 4° or less off on average.<br><strong>Miss:</strong> more than 4° off on average.<div class="tip-divider"></div><div class="tip-label">How it works</div>Each day's forecast is the last one NWS Raleigh issued in the late afternoon or evening. "1 day ahead" is the forecast made the day before.<br><br>The high is for the daytime and the low is for the night before. Results use the same hours, so they can differ from the calendar-day records above.</div></div></div>
 <div class="tip-overlay" id="tipAlmanac" role="dialog" aria-modal="true" aria-labelledby="tipAlmanacT"><div class="tip-panel"><button class="tip-close" aria-label="Close" onclick="closeTip('tipAlmanac')">&times;</button><div class="tip-title" id="tipAlmanacT">Raleigh Wx Almanac</div><div class="tip-body"><strong>Year-to-date climate stats</strong> vs 30-year normals (1991-2020). Data from the official <strong>NWS daily climate record</strong> for RDU Airport, through yesterday.<div class="tip-divider"></div><div class="tip-color-row"><div class="tip-swatch" style="background:#ff8844"></div><strong>Orange</strong> Above normal</div><div class="tip-color-row"><div class="tip-swatch" style="background:#77aaff"></div><strong>Blue</strong> Below normal</div><div class="tip-color-row"><div class="tip-swatch" style="background:#00d44a"></div><strong>Green</strong> Near normal</div></div></div></div>
 
 <header>
@@ -1384,6 +1380,7 @@ var _dayRz;
 window.addEventListener("resize",function(){clearTimeout(_dayRz);_dayRz=setTimeout(function(){
   var p=$("dayPanel"),b=_dayOpen&&document.querySelector('.ext-day[data-date="'+_dayOpen+'"]');
   if(p&&b){placeDay(b,p);if(p._d&&p._w!==p.clientWidth)drawDay(p);}
+  if($("accBox")&&$("accBox").clientWidth&&_acc.w!==$("accBox").clientWidth)accDraw();
   if(_ing.open&&$("ingBox")&&_ing.w!==$("ingBox").clientWidth)drawIng();
 },150);});
 
@@ -2496,403 +2493,162 @@ function fetchAlmanac(){
 
 // ============================================================
 // ============================================================
-// ACCURACY DASHBOARD
-// DESIGN:
-//   • One row per day — sheet may have duplicates; we deduplicate
-//     client-side by date, merging pred + actual into a single record.
-//   • Predictions: logged at 8 PM local time for the NEXT day.
-//     NWS /forecast gives tomorrow's daytime high + tomorrow night's low.
-//   • Actuals: logged at 12:01 AM for the day that just ended.
-//     Source: NWS KRDU station observations (official climate record).
-//     Fallback: Open-Meteo ERA5 archive.
+// GAINEY'S FORECAST ACCOUNTABILITY
+// Grades the official NWS Raleigh forecast for RDU Airport over the last 30 days.
+//   Forecasts: NWS point forecast (product PFMRAH), from the Iowa State archive. For each day we take the last
+//     one issued between 19:30 and 24:00 UTC, the late-afternoon and evening update.
+//   Results: RDU airport observations. The forecast high is for the daytime and the low is for the night before,
+//     so results use the same 12-hour windows (12-24 UTC and 0-13 UTC), not midnight to midnight.
+// Nothing is logged anywhere: every number is worked out from the public archives when the page loads.
 // ============================================================
-var SHEET_URL="https://script.google.com/macros/s/AKfycbzgcFyiIsyyYlXnUPVekTGin4N-_GIJ6qlsq9kPZg1oMbuaGnwF-mZ-xp8-4rTGPZLP/exec";
+var ACC_DAYS=30,_acc={rows:null,at:0,lead:1,all:false,busy:null};
+function utcDay(ds,n){var d=new Date(ds+"T00:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().substring(0,10);}
+function raleighToday(){return new Date().toLocaleDateString("en-CA",{timeZone:"America/New_York"});}
 
-// Safe date parser — handles "YYYY-MM-DD" from the sheet without timezone shift
-function accParseDate(str){
-  if(!str)return new Date(NaN);
-  if(str.indexOf("T")>=0)return new Date(str);
-  return new Date(str+"T12:00:00");
+// Highs and lows from one PFM bulletin: {"2026-12-24":{hi:69,lo:63},...}. Values sit under the hour they end at.
+function parsePFM(text){
+  var a=text.indexOf("RALEIGH DURHAM AIRPORT");if(a<0)return null;
+  var lines=text.substring(a).split("$$")[0].split(/\r*\n/),m=(lines[2]||"").match(/([A-Z][a-z]{2}) +(\d+) +(\d{4})\s*$/);if(!m)return null;
+  var mon="JanFebMarAprMayJunJulAugSepOctNovDec".indexOf(m[1])/3+1,day=m[3]+"-"+pad2(mon)+"-"+pad2(+m[2]),last=-1,cols=[],out={};
+  lines.forEach(function(l){
+    var x,re;
+    if(/^E[SD]T \dhrly/.test(l)){
+      cols=[];re=/\d\d/g;re.lastIndex=9;
+      while((x=re.exec(l))){var h=+x[0];if(h<last)day=utcDay(day,1);last=h;cols.push({end:re.lastIndex,h:h,d:day});}
+    }else if(/^M(in\/Max|ax\/Min)/.test(l)){
+      re=/-?\d+/g;re.lastIndex=7;
+      while((x=re.exec(l))){
+        var c=cols.filter(function(q){return Math.abs(q.end-re.lastIndex)<=1;})[0];if(!c)continue;
+        (out[c.d]=out[c.d]||{})[c.h<12?"lo":"hi"]=+x[0];
+      }
+    }
+  });
+  return out;
 }
-
-// Return "YYYY-MM-DD" for a Date object in local time
-function accDateStr(d){return d.toLocaleDateString("en-CA");}
-
-// Forecasts and actuals are logged server-side by gas/nightly.gs. Visitors only read.
-var _accFailed=false;
-var _accCachedRows=[];
-var ACC_CACHE_KEY='acc_rows_v1';
-var ACC_CACHE_MAX_MS=15*60*1000; // 15 minutes
-
-function _accLoadCache(){
-  try{
-    var s=localStorage.getItem(ACC_CACHE_KEY);
-    if(!s)return null;
-    var obj=JSON.parse(s);
-    if(Date.now()-obj.ts>ACC_CACHE_MAX_MS)return null;
-    return obj.rows;
-  }catch(e){return null;}
+// Observed daytime high and overnight low at RDU, using the exact 6-hour extremes in the airport reports
+function parseRDU(csv){
+  var hi={},lo={},put=function(o,d,v){(o[d]=o[d]||[]).push(v);},F=function(m){return +m[2]/10*(m[1]==="1"?-1:1)*1.8+32;};
+  csv.split("\n").slice(1).forEach(function(l){
+    var c=l.split(",");if(c.length<4)return;
+    var d=c[1].substring(0,10),h=+c[1].substring(11,13),rm=c.slice(3).join(",").split("RMK").pop(),
+      t=rm.match(/T([01])(\d{3})[01]\d{3}/),v=t?F(t):c[2]?+c[2]:null,x=rm.match(/ 1([01])(\d{3})(?= |$)/),n=rm.match(/ 2([01])(\d{3})(?= |$)/);
+    if(v!=null){if(h>=12)put(hi,d,v);if(h<13)put(lo,d,v);}
+    if(x&&(h===17||h===23))put(hi,d,F(x));
+    if(n&&(h===5||h===11))put(lo,d,F(n));
+  });
+  var out={};
+  Object.keys(hi).forEach(function(d){if(lo[d]&&hi[d].length>8&&lo[d].length>8)out[d]={hi:Math.round(Math.max.apply(null,hi[d])),lo:Math.round(Math.min.apply(null,lo[d]))};});
+  return out;
 }
-function _accSaveCache(rows){
-  try{localStorage.setItem(ACC_CACHE_KEY,JSON.stringify({ts:Date.now(),rows:rows}));}catch(e){}
+function getText(u,again){
+  return fetch(u).then(function(r){if(!r.ok)throw 0;return r.text();}).catch(function(){
+    if(again===false)throw 0;
+    return new Promise(function(ok){setTimeout(ok,1500);}).then(function(){return getText(u,false);});
+  });
 }
+function accLoad(){
+  if(_acc.busy)return _acc.busy;
+  if(_acc.rows&&_acc.rows.length&&Date.now()-_acc.at<3600000)return Promise.resolve(_acc.rows);
+  var today=raleighToday(),keep={},store={};
+  try{store=JSON.parse(localStorage.getItem("acc_pfm_v1"))||{};}catch(e){}
+  var need=[];for(var i=2;i<=ACC_DAYS+5;i++){var d=utcDay(today,-i);if(store[d])keep[d]=store[d];else need.push(d);}
+  var fails=0;
+  function worker(){
+    var d=need.shift();if(!d||fails>3)return Promise.resolve();
+    return getText("https://mesonet.agron.iastate.edu/cgi-bin/afos/retrieve.py?pil=PFMRAH&fmt=text&limit=1&sdate="+d+"T19:30Z&edate="+utcDay(d,1)+"T00:00Z")
+      .then(function(t){var f=parsePFM(t);if(!f)return;keep[d]=[1,2,3,4,5].map(function(n){var v=f[utcDay(d,n)];return v&&v.hi!=null&&v.lo!=null?[v.hi,v.lo]:null;});})
+      .catch(function(){fails++;}).then(worker);
+  }
+  var a=utcDay(today,-ACC_DAYS).split("-"),b=utcDay(today,1).split("-");
+  _acc.busy=Promise.all([
+    getText("https://mesonet.agron.iastate.edu/cgi-bin/request/asos.py?station=RDU&data=tmpf&data=metar&year1="+a[0]+"&month1="+a[1]+"&day1="+a[2]+"&year2="+b[0]+"&month2="+b[1]+"&day2="+b[2]+"&tz=UTC&format=onlycomma&missing=empty&trace=empty&latlon=no&report_type=3&report_type=4").then(parseRDU),
+    worker(),worker(),worker(),worker()
+  ]).then(function(r){
+    try{localStorage.setItem("acc_pfm_v1",JSON.stringify(keep));localStorage.removeItem("acc_rows_v1");}catch(e){}
+    var rows=[];
+    for(var i=1;i<=ACC_DAYS;i++){
+      var d=utcDay(today,-i),o=r[0][d];if(!o)continue;
+      var f=[1,2,3,4,5].map(function(n){var k=keep[utcDay(d,-n)];return k&&k[n-1]?{hi:k[n-1][0],lo:k[n-1][1]}:null;});
+      if(f.some(Boolean))rows.push({d:d,hi:o.hi,lo:o.lo,f:f});
+    }
+    _acc.rows=rows;_acc.at=Date.now();_acc.busy=null;return rows;
+  }).catch(function(){_acc.busy=null;return _acc.rows||[];});
+  return _acc.busy;
+}
+function accScore(rows,n){
+  var a=[],hi=[],lo=[];
+  rows.forEach(function(r){var f=r.f[n-1];if(f){hi.push(f.hi-r.hi);lo.push(f.lo-r.lo);}});
+  a=hi.concat(lo);if(!a.length)return null;
+  var avg=function(x){return x.reduce(function(p,q){return p+q;},0)/x.length;},abs=function(x){return avg(x.map(Math.abs));};
+  return{days:hi.length,miss:abs(a),hi:abs(hi),lo:abs(lo),lean:avg(a),near:Math.round(100*a.filter(function(v){return Math.abs(v)<=3;}).length/a.length)};
+}
+// Same grades as before: hit = both within 1 degree, close = 4 degrees or less on average
+function accGrade(r,f){var a=Math.abs(f.hi-r.hi),b=Math.abs(f.lo-r.lo);return a<=1&&b<=1?"hit":(a+b)/2<=4?"close":"miss";}
+function accDay(ds,long){return new Date(ds+"T12:00:00").toLocaleDateString("en-US",long?{weekday:"long",month:"long",day:"numeric"}:{weekday:"short",month:"short",day:"numeric"});}
+function accOff(f,o,what){var d=f-o;return what+(d===0?" was exactly right":" was "+Math.abs(d)+"° too "+(d>0?"warm":"cold"));}
+var ACC_HDR='<h2 class="acc-hdr">Gainey\'s forecast accountability <em>NWS forecasts for RDU, last 30 days</em> <button type="button" class="tip-btn" aria-label="What does this mean?" onclick="openTip(\'tipAccuracy\')">?</button></h2>';
 
 function accFetchAndRender(){
   var el=$("acc-dashboard");if(!el)return;
-  // Render cached data immediately (no spinner) if available
-  var cached=_accCachedRows.length?_accCachedRows:_accLoadCache();
-  if(cached&&cached.length){
-    _accCachedRows=cached;
-    accRender(el,_accCachedRows);
-  } else {
-    el.innerHTML='<div class="acc-wrap"><div class="acc-hdr">Gainey\'s forecast accountability <em>Loading...</em></div><div class="alm-ld"><div class="tsps-spinner"></div></div></div>';
+  if(_acc.rows&&_acc.rows.length)accRender();
+  else el.innerHTML=ACC_HDR+'<div class="card"><div class="alm-ld"><div class="tsps-spinner"></div>Grading the last 30 days of forecasts</div></div>';
+  accLoad().then(accRender);
+}
+function accRetry(){_acc.rows=null;accFetchAndRender();}
+function accLead(n){_acc.lead=n;accRender();var b=document.querySelector('.acc-leads [aria-pressed=true]');if(b)b.focus();}
+function accAll(){_acc.all=!_acc.all;accRender();}
+function accRender(){
+  var el=$("acc-dashboard"),rows=_acc.rows||[],n=_acc.lead;if(!el)return;
+  if(!rows.length){el.innerHTML=ACC_HDR+'<div class="card"><p class="day-none">The forecast archive at Iowa State could not be reached. <button type="button" class="hbtn" onclick="accRetry()">Try again</button></p></div>';return;}
+  var sc=[1,2,3,4,5].map(function(k){return accScore(rows,k);}),s1=sc[0]||sc.filter(Boolean)[0],cur=sc[n-1],top=Math.max.apply(null,sc.map(function(x){return x?x.miss:0;}));
+  var name=function(k){return k===1?"1 day ahead":k+" days ahead";};
+  var lean=function(x){return Math.abs(x.lean)<.25?"No lean warm or cold":"Leans "+Math.abs(x.lean).toFixed(1)+"° too "+(x.lean>0?"warm":"cold");};
+  var h=ACC_HDR+'<div class="card"><p class="acc-sum">Forecasts made the day before missed by <b>'+s1.miss.toFixed(1)+'°</b> on average, and '+s1.near+'% of them were within 3°.</p>'+
+    '<div class="acc-leads" role="group" aria-label="Choose how far ahead">'+sc.map(function(x,i){
+      return x?'<button type="button" aria-pressed="'+(i+1===n)+'" onclick="accLead('+(i+1)+')"><span class="al-n">'+name(i+1)+'</span><span class="al-b"><i style="width:'+(x.miss/top*100).toFixed(0)+'%"></i></span><b>'+x.miss.toFixed(1)+'°</b><span class="al-p">'+x.near+'% within 3°</span></button>':"";}).join("")+'</div>';
+  if(cur){
+    h+='<h3 class="acc-h3">'+name(n)[0].toUpperCase()+name(n).slice(1)+'</h3><p class="day-src acc-lean">Highs missed by '+cur.hi.toFixed(1)+'°, lows by '+cur.lo.toFixed(1)+'°. '+lean(cur)+'.</p><div id="accBox"></div>';
+    var bust=null;rows.forEach(function(r){var f=r.f[n-1];if(!f)return;var e=(Math.abs(f.hi-r.hi)+Math.abs(f.lo-r.lo))/2;if(!bust||e>bust.e)bust={e:e,r:r,f:f};});
+    if(bust&&bust.e>=2)h+='<p class="acc-bust"><b>Biggest bust: '+accDay(bust.r.d,1)+'.</b> The high '+accOff(bust.f.hi,bust.r.hi,"").trim()+' and the low '+accOff(bust.f.lo,bust.r.lo,"").trim()+'.</p>';
+    var list=rows.filter(function(r){return r.f[n-1];}),show=_acc.all?list:list.slice(0,7);
+    h+='<h3 class="acc-h3">Day by day</h3><div class="acc-list">'+show.map(function(r){
+      var f=r.f[n-1],g=accGrade(r,f);
+      return'<details><summary><span class="ad-d">'+accDay(r.d)+'</span><span><small>Forecast</small>'+f.hi+'° / '+f.lo+'°</span><span><small>Actual</small>'+r.hi+'° / '+r.lo+'°</span><span class="acc-badge '+g+'">'+(g==="hit"?"Hit":g==="close"?"Close":"Miss")+'</span></summary>'+
+        '<table class="mo"><thead><tr><th scope="col">Forecast made</th><th scope="col">High</th><th scope="col">Low</th><th scope="col">Avg miss</th></tr></thead><tbody>'+r.f.map(function(q,i){return q?'<tr><th scope="row">'+name(i+1)+'</th><td>'+q.hi+'°</td><td>'+q.lo+'°</td><td>'+((Math.abs(q.hi-r.hi)+Math.abs(q.lo-r.lo))/2).toFixed(1)+'°</td></tr>':'';}).join("")+'</tbody></table></details>';}).join("")+'</div>'+
+      (list.length>7?'<button type="button" class="hbtn acc-more" onclick="accAll()">'+(_acc.all?"Show fewer days":"Show all "+list.length+" days")+'</button>':'');
   }
-  // Always fetch fresh data in the background
-  fetch(SHEET_URL+"?tab=Accuracy")
-  .then(function(r){return r.text();})
-  .then(function(txt){
-    var d=JSON.parse(txt);if(!d.rows)throw new Error(d.error||'bad response');
-    _accFailed=false;_accCachedRows=d.rows;
-    _accSaveCache(_accCachedRows);
-    accRender(el,_accCachedRows);
-  })
-  .catch(function(){_accFailed=true;if(!_accCachedRows.length)accRender(el,[]);});
+  h+='<p class="day-src">Forecasts: NWS Raleigh, through the Iowa State archive. Results: RDU Airport observations.</p></div>';
+  el.innerHTML=h;accDraw();
 }
-
-// Pre-fetch accuracy data in the background shortly after page load so
-// the Almanac tab renders instantly when the user first clicks it.
-function accPrefetch(){
-  if(_accCachedRows.length)return; // already have data
-  fetch(SHEET_URL+"?tab=Accuracy")
-  .then(function(r){return r.text();})
-  .then(function(txt){var d=JSON.parse(txt);if(d.rows){_accCachedRows=d.rows;_accSaveCache(_accCachedRows);}})
-  .catch(function(){});
-}
-// ── RENDER ─────────────────────────────────────────────────
-// Key fix: DEDUPLICATE rows by date before rendering.
-// The sheet may have multiple rows for the same date if the page
-// was loaded many times. We merge them: keep the best pred (first
-// logged) and best actual (most recent, to catch late-arriving obs).
-function accDedupeRows(rows){
-  var byDate={};
-  var predKeys=["pred_high","pred_low","pred_hi_d2","pred_lo_d2","pred_hi_d3","pred_lo_d3","pred_hi_d4","pred_lo_d4","pred_hi_d5","pred_lo_d5"];
-  rows.forEach(function(r){
-    var ds=r.date||"";
-    if(!ds)return;
-    if(!byDate[ds]){
-      var obj={date:ds,actual_high:r.actual_high,actual_low:r.actual_low};
-      predKeys.forEach(function(k){obj[k]=r[k];});
-      byDate[ds]=obj;
-    } else {
-      var e=byDate[ds];
-      // Keep first valid prediction for each lead column
-      predKeys.forEach(function(k){if((e[k]==null||e[k]==="")&&r[k])e[k]=r[k];});
-      // Override actual with most recent non-empty value
-      if(r.actual_high!=null&&r.actual_high!=="")e.actual_high=r.actual_high;
-      if(r.actual_low!=null&&r.actual_low!=="")e.actual_low=r.actual_low;
-    }
+function accDraw(){
+  var box=$("accBox"),n=_acc.lead;if(!box||!box.clientWidth||!_acc.rows)return;
+  var H=_acc.rows.filter(function(r){return r.f[n-1];}).slice().reverse(),k=H.length;if(k<2)return;
+  var W=box.clientWidth,L=40,Rr=12,step=(W-L-Rr)/k,ph=92,T=24,f=function(v){return v.toFixed(1);},X=function(i){return L+step*(i+.5);},o="",ttl="",end=T+ph*2+36;
+  _acc.w=W;
+  var S=[{k:"hi",n:"High"},{k:"lo",n:"Low"}].map(function(p,j){
+    var top=T+j*(ph+36),v=[];H.forEach(function(r){v.push(r[p.k],r.f[n-1][p.k]);});
+    var lo=Math.floor((Math.min.apply(null,v)-1)/10)*10,hi=Math.ceil((Math.max.apply(null,v)+1)/10)*10,gs=hi-lo>40?20:10,Y=function(x){return top+ph-(x-lo)/(hi-lo)*ph;};
+    for(var g=lo;g<=hi;g+=gs)o+='<line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+f(Y(g))+'" y2="'+f(Y(g))+'" class="g"/><text x="'+(L-6)+'" y="'+f(Y(g)+4)+'" text-anchor="end">'+g+'°</text>';
+    var path=function(get){return H.map(function(r,i){return(i?"L":"M")+f(X(i))+" "+f(Y(get(r)));}).join("");};
+    o+='<path d="'+path(function(r){return r.f[n-1][p.k];})+'" class="ln dew"/><path d="'+path(function(r){return r[p.k];})+'" class="ln tmp"/>';
+    ttl+='<div class="day-t" style="top:'+(top-24)+'px">'+p.n+'</div>';
+    return{k:p.k,Y:Y,top:top};
   });
-  // Supplement any row still missing actuals from localStorage cache
-  // (handles case where sheet write failed but local fetch succeeded)
-  Object.keys(byDate).forEach(function(ds){
-    var row=byDate[ds];
-    if(!row.actual_high||row.actual_high===""){
-      try{
-        var c=localStorage.getItem("acc_actual_"+ds);
-        if(c){var p=JSON.parse(c);row.actual_high=p.hi;row.actual_low=p.lo;}
-      }catch(e){}
-    }
-  });
-  return Object.values(byDate);
-}
-
-window._accSelectedLead=window._accSelectedLead||1;
-window._accDayLimit=window._accDayLimit||10;
-window._accExpandedDay=window._accExpandedDay||null;
-window._accLastEl=null;
-window._accLastRaw=null;
-
-function accSelectLead(lead){
-  window._accSelectedLead=lead;
-  if(window._accLastEl&&window._accLastRaw)accRender(window._accLastEl,window._accLastRaw);
-}
-
-function accSelectDays(n){
-  window._accDayLimit=n;
-  if(window._accLastEl&&window._accLastRaw)accRender(window._accLastEl,window._accLastRaw);
-}
-
-function accToggleDay(ds){
-  window._accExpandedDay=(window._accExpandedDay===ds?null:ds);
-  if(window._accLastEl&&window._accLastRaw)accRender(window._accLastEl,window._accLastRaw);
-}
-
-function accRender(el,rawRows){
-  window._accLastEl=el;
-  window._accLastRaw=rawRows;
-  var selectedLead=window._accSelectedLead||1;
-  var dayLimit=window._accDayLimit||10;
-  var expandedDay=window._accExpandedDay||null;
-  // Deduplicate first
-  var rows=accDedupeRows(rawRows);
-
-  if(!rows.length){
-    el.innerHTML=
-      '<div class="acc-wrap">'+
-        '<div class="acc-hdr">Gainey\'s forecast accountability <em>NWS forecast vs actual</em> <button type="button" class="tip-btn" aria-label="What does this mean?" onclick="openTip(\'tipAccuracy\')">?</button></div>'+
-        '<div style="background:var(--p2);border:1px solid var(--bd);border-radius:4px;padding:28px;text-align:center">'+
-          '<div style="font-size:15px;color:var(--white);font-weight:700;margin-bottom:8px">'+(_accFailed?'Forecast log unavailable':'No comparisons yet')+'</div>'+
-          '<div style="font-size:13px;color:var(--mu);line-height:1.7">'+(_accFailed?'The accuracy log could not be reached. The rest of the page is unaffected.':'NWS forecasts are logged at 8 PM and compared with the observed high and low at RDU the next day.')+'</div>'+
-        '</div>'+
-      '</div>';
-    return;
-  }
-
-  var now=new Date();
-
-  // Helper: "YYYY-MM-DD" string for today, yesterday, etc.
-  function daysAgoStr(n){
-    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-n);
-    return accDateStr(d);
-  }
-  var today0=new Date(now.getFullYear(),now.getMonth(),now.getDate()); // midnight today
-
-  // Aggregate accuracy for a given forecast lead day (1–5).
-  // lead=1 uses pred_high/pred_low; lead=2–5 use pred_hi_dN/pred_lo_dN.
-  // All leads compare against actual_high/actual_low on the same target date.
-  function calcAccuracyForLead(rows,lead){
-    var hiKey=lead===1?"pred_high":"pred_hi_d"+lead;
-    var loKey=lead===1?"pred_low":"pred_lo_d"+lead;
-    var hiErrors=[],loErrors=[],hiHits=0,loHits=0,total=0;
-    var todayStr=accDateStr(today0);
-    rows.forEach(function(r){
-      var ds=(r.date||"").substring(0,10);
-      if(ds>=todayStr)return; // skip today — no actuals yet
-      var pH=parseFloat(r[hiKey]),pL=parseFloat(r[loKey]);
-      var aH=parseFloat(r.actual_high),aL=parseFloat(r.actual_low);
-      if(isNaN(pH)||isNaN(aH)||isNaN(pL)||isNaN(aL))return;
-      total++;
-      var hiErr=Math.abs(pH-aH),loErr=Math.abs(pL-aL);
-      hiErrors.push(hiErr);loErrors.push(loErr);
-      if(hiErr<=1)hiHits++;
-      if(loErr<=1)loHits++;
+  var ev=Math.ceil(56/step);for(var i=k-1;i>=0;i-=ev){if(X(i)<L+14)break;o+='<text x="'+f(Math.min(X(i),W-20))+'" y="'+(end+18)+'" text-anchor="middle">'+new Date(H[i].d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"})+'</text>';}
+  box.innerHTML='<div class="ing-key"><span class="ac"><i></i>Actual</span><span class="fo"><i></i>Forecast</span></div><div class="ing-now" aria-live="polite"></div><div class="day-chart" tabindex="0" role="slider" aria-label="Day" aria-valuemin="0" aria-valuemax="'+(k-1)+'" style="height:'+(end+24)+'px"><svg width="'+f(W)+'" height="'+(end+24)+'" aria-hidden="true">'+o+'<g class="cur"></g></svg>'+ttl+'</div>';
+  var ch=box.querySelector(".day-chart"),cur=box.querySelector(".cur"),now=box.querySelector(".ing-now"),at=0;
+  function show(q){
+    at=Math.max(0,Math.min(k-1,q));var r=H[at],p=r.f[n-1],x=X(at),g='<line x1="'+f(x)+'" x2="'+f(x)+'" y1="'+(T-4)+'" y2="'+end+'"/>';
+    now.innerHTML=accDay(r.d,1)+'<small>High '+accOff(p.hi,r.hi,"").trim().replace("was ","")+", low "+accOff(p.lo,r.lo,"").trim().replace("was ","")+"</small>";
+    S.forEach(function(c){
+      var ya=c.Y(r[c.k]),yf=c.Y(p[c.k]),ma=ya,mf=yf,bot=c.top+ph;
+      if(Math.abs(ya-yf)<20){var m=Math.max(c.top+19,Math.min(bot-19,(ya+yf)/2)),u=ya<=yf?-10:10;ma=m+u;mf=m-u;}
+      g+=chartDot(x,yf,"dew")+chartDot(x,ya,"tmp")+chartTag(x,ma,"Actual "+r[c.k]+"°",W,c.top,bot)+chartTag(x,mf,"Forecast "+p[c.k]+"°",W,c.top,bot);
     });
-    if(total===0)return null;
-    var avgHiErr=hiErrors.reduce(function(a,b){return a+b;},0)/hiErrors.length;
-    var avgLoErr=loErrors.reduce(function(a,b){return a+b;},0)/loErrors.length;
-    var avgMeanErr=(avgHiErr+avgLoErr)/2;
-    return{total:total,avgMeanErr:avgMeanErr,avgHiErr:avgHiErr,avgLoErr:avgLoErr};
+    cur.innerHTML=g;ch.setAttribute("aria-valuenow",at);ch.setAttribute("aria-valuetext",now.textContent);
   }
-
-  function errClass(e){return e<=1?"good":e<=3?"ok":"poor";}
-
-  function renderLeadCard(lead,acc){
-    if(!acc)return'';
-    var label=lead+"-Day Out";
-    var cls=errClass(acc.avgMeanErr);
-    var activeCls=lead===selectedLead?' acc-lead-active':'';
-    return'<div class="acc-score-card'+activeCls+'" id="acc-lead-card-'+lead+'" onclick="accSelectLead('+lead+')">'+
-      '<div class="acc-score-lbl">'+label+'</div>'+
-      '<div class="acc-score-val '+cls+'">±'+acc.avgMeanErr.toFixed(1)+'°</div>'+
-      '<div class="acc-score-sub">avg over '+acc.total+' day'+(acc.total!==1?'s':'')+'</div>'+
-      '<div class="acc-score-err">Hi ±'+acc.avgHiErr.toFixed(1)+'° / Lo ±'+acc.avgLoErr.toFixed(1)+'°</div>'+
-      '<div style="font-size:11px;color:var(--mu);margin-top:6px;">tap a row below ↓ for daily detail</div>'+
-    '</div>';
-  }
-
-  var html=
-    '<div class="acc-wrap">'+
-      '<div class="acc-hdr">Gainey\'s forecast accountability <em>NWS forecast vs actual</em> <button type="button" class="tip-btn" aria-label="What does this mean?" onclick="openTip(\'tipAccuracy\')">?</button>'+
-      '<select onchange="accSelectDays(+this.value)" style="margin-left:auto;font-size:12px;background:var(--p2);color:var(--white);border:1px solid var(--bd);border-radius:3px;padding:3px 8px;cursor:pointer;">'+
-        '<option value="10"'+(dayLimit===10?' selected':'')+'>Last 10 Days</option>'+
-        '<option value="15"'+(dayLimit===15?' selected':'')+'>Last 15 Days</option>'+
-        '<option value="30"'+(dayLimit===30?' selected':'')+'>Last 30 Days</option>'+
-      '</select>'+
-      '</div>'+
-      (function(){
-        var accs=[1,2,3,4,5].map(function(l){return{l:l,a:calcAccuracyForLead(rows,l)};});
-        var ready=accs.filter(function(x){return x.a;});
-        var building=accs.filter(function(x){return !x.a;}).map(function(x){return x.l;});
-        var scoreHtml='';
-        if(ready.length){
-          scoreHtml='<div class="acc-score-row" style="grid-template-columns:repeat('+ready.length+',1fr)">';
-          ready.forEach(function(x){scoreHtml+=renderLeadCard(x.l,x.a);});
-          scoreHtml+='</div>';
-        }
-        if(building.length){
-          var note=ready.length===0
-            ?'Accuracy tracking active — data will appear here after the first 8 PM log.'
-            :'<strong style="color:var(--mu)">'+(building.length>1?building[0]+'-'+building[building.length-1]:building[0])+'-day accuracy:</strong> still collecting data';
-          scoreHtml+='<div style="font-size:12px;color:var(--mu2);background:var(--p2);border:1px solid var(--bd);border-radius:3px;padding:9px 14px;margin-bottom:14px">📈 '+note+'</div>';
-        }
-        return scoreHtml;
-      })()+
-      (function(){
-        // Biggest bust in last 30 days
-        var cutoff30=new Date();cutoff30.setDate(cutoff30.getDate()-30);
-        var bust=null,bustErr=0;
-        rows.forEach(function(r){
-          var dp=accParseDate(r.date);
-          if(isNaN(dp.getTime())||dp<cutoff30)return;
-          var pH=parseFloat(r.pred_high),pL=parseFloat(r.pred_low);
-          var aH=parseFloat(r.actual_high),aL=parseFloat(r.actual_low);
-          if(isNaN(pH)||isNaN(pL)||isNaN(aH)||isNaN(aL))return;
-          var avgErr=(Math.abs(aH-pH)+Math.abs(aL-pL))/2;
-          if(avgErr>bustErr){bustErr=avgErr;bust={r:r,dp:dp,pH:pH,pL:pL,aH:aH,aL:aL,hiDiff:aH-pH,loDiff:aL-pL,avgErr:avgErr};}
-        });
-        if(!bust||bustErr<2)return'';
-        var b=bust;
-        var dateStr=b.dp.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
-        var hiSign=b.hiDiff>0?'+':'',loSign=b.loDiff>0?'+':'';
-        var hiC=Math.abs(b.hiDiff)<=1?'var(--green)':Math.abs(b.hiDiff)<=4?'var(--yellow)':'#ef4444';
-        var loC=Math.abs(b.loDiff)<=1?'var(--green)':Math.abs(b.loDiff)<=4?'var(--yellow)':'#ef4444';
-        // Generate 1-liner
-        var oneLiner;
-        var hiMiss=Math.abs(b.hiDiff),loMiss=Math.abs(b.loDiff);
-        var warmBias=(b.hiDiff<0&&b.loDiff<0);
-        var coldBias=(b.hiDiff>0&&b.loDiff>0);
-        if(warmBias&&(hiMiss>loMiss?hiMiss:loMiss)>=5){
-          oneLiner='NWS ran too warm — reality came in colder than expected across both high and low.';
-        } else if(coldBias&&(hiMiss>loMiss?hiMiss:loMiss)>=5){
-          oneLiner='NWS ran too cold — temperatures ended up warmer than the forecast.';
-        } else if(hiMiss>loMiss&&hiMiss>=5){
-          oneLiner='High temp '+(b.hiDiff<0?'fell well short of':'blew past')+' the forecast while the low was closer to on-target.';
-        } else if(loMiss>=5){
-          oneLiner='Low temp '+(b.loDiff<0?'crashed much colder than':'held much warmer than')+' expected overnight.';
-        } else {
-          oneLiner='Both high and low missed — the day-of pattern didn\'t verify as modeled.';
-        }
-        return'<div style="background:var(--p2);border:1px solid var(--bd);border-left:3px solid #ef4444;border-radius:4px;padding:14px 16px;margin-bottom:14px;display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">'+
-          '<div style="flex-shrink:0;font-size:20px;line-height:1">💥</div>'+
-          '<div style="flex:1;min-width:0">'+
-            '<div style="font-size:11px;font-weight:800;color:var(--c-red);margin-bottom:5px">Biggest Bust · Last 30 Days</div>'+
-            '<div style="display:flex;gap:20px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px">'+
-              '<span style="font-size:12px;font-weight:700;color:var(--white)">'+dateStr+'</span>'+
-              '<span style="font-size:11px;color:var(--mu)">Fcst '+Math.round(b.pH)+'°/'+Math.round(b.pL)+'° · Actual '+Math.round(b.aH)+'°/'+Math.round(b.aL)+'°</span>'+
-              '<span style="font-size:11px;font-weight:700"><span style="color:'+hiC+'">Hi'+hiSign+Math.round(b.hiDiff)+'°</span> <span style="color:'+loC+'">Lo'+loSign+Math.round(b.loDiff)+'°</span> <span style="color:var(--c-red)">avg ±'+b.avgErr.toFixed(1)+'°</span></span>'+
-            '</div>'+
-            '<div style="font-size:11px;color:var(--mu);line-height:1.5;font-style:italic">'+oneLiner+'</div>'+
-          '</div>'+
-        '</div>';
-      })()+
-      '<div class="acc-log" style="border:1px solid var(--bd);border-radius:4px;overflow:hidden">'+
-        '<div class="acc-log-hdr">'+
-          '<div>Date</div>'+
-          '<div>Fcst ('+selectedLead+'-Day Out)</div>'+
-          '<div>Actual</div>'+
-          '<div>Result</div>'+
-        '</div>';
-
-  // Sort descending by date — show last N days per user selection
-  var cutoffN=new Date();cutoffN.setDate(cutoffN.getDate()-dayLimit);
-  var sortedRows=rows.slice().sort(function(a,b){return accParseDate(b.date)-accParseDate(a.date);});
-  var shown=0;
-  sortedRows.forEach(function(r){
-    var dp=accParseDate(r.date);
-    if(isNaN(dp.getTime())||dp<cutoffN)return;
-    var ds=(r.date||"").substring(0,10);
-    var hiKey=selectedLead===1?'pred_high':'pred_hi_d'+selectedLead;
-    var loKey=selectedLead===1?'pred_low':'pred_lo_d'+selectedLead;
-    var pH=parseFloat(r[hiKey]),pL=parseFloat(r[loKey]);
-    var aH=parseFloat(r.actual_high),aL=parseFloat(r.actual_low);
-    var hasPred=!isNaN(pH)&&!isNaN(pL);
-    var hasActual=!isNaN(aH)&&!isNaN(aL);
-    if(!hasPred)return;
-
-    var dateStr=!isNaN(dp.getTime())
-      ?dp.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"})
-      :r.date;
-
-    var isExpanded=expandedDay===ds;
-    var chevron=isExpanded?'▾':'▸';
-
-    var badge='<span class="acc-badge pending">PENDING</span>';
-    var actualStack='<div class="acc-hilostack"><span><span class="acc-sublbl">HI</span>--</span><span><span class="acc-sublbl">LO</span>--</span></div>';
-
-    if(hasActual){
-      var hiDiff=aH-pH,loDiff=aL-pL;
-      var hiErr=Math.abs(hiDiff),loErr=Math.abs(loDiff),avgErr=(hiErr+loErr)/2;
-      var hiC=hiErr<=1?'var(--green)':hiErr<=4?'var(--yellow)':'#ef4444';
-      var loC=loErr<=1?'var(--green)':loErr<=4?'var(--yellow)':'#ef4444';
-      var hiSign=hiDiff>0?'+':'',loSign=loDiff>0?'+':'';
-      actualStack='<div class="acc-hilostack">'+
-        '<span><span class="acc-sublbl">HI</span><span style="color:'+hiC+'">'+Math.round(aH)+'°</span></span>'+
-        '<span><span class="acc-sublbl">LO</span><span style="color:'+loC+'">'+Math.round(aL)+'°</span></span>'+
-      '</div>';
-      var avgFcst=(pH+pL)/2,avgAct=(aH+aL)/2,avgDiff=avgAct-avgFcst;
-      var avgSign=avgDiff>0?'+':'';
-      var avgC=Math.abs(avgDiff)<=1?'var(--green)':Math.abs(avgDiff)<=3?'var(--yellow)':'#ef4444';
-      if(hiErr<=1&&loErr<=1)badge='<span class="acc-badge hit">HIT</span>';
-      else if(avgErr<=4)badge='<span class="acc-badge close">CLOSE</span>';
-      else badge='<span class="acc-badge miss">MISS</span>';
-      badge+='<div style="font-size:11px;margin-top:4px;line-height:1.6">'+
-        '<span style="color:'+hiC+'">Hi'+hiSign+Math.round(hiDiff)+'°</span> '+
-        '<span style="color:'+loC+'">Lo'+loSign+Math.round(loDiff)+'°</span><br>'+
-        '<span style="color:'+avgC+';font-weight:700">avg '+avgSign+Math.round(avgDiff*10)/10+'°</span>'+
-      '</div>';
-    }
-
-    html+=
-      '<div class="acc-log-row" onclick="accToggleDay(\''+ds+'\')">'+
-        '<div class="acc-date">'+
-          '<div>'+dateStr+'</div>'+
-          '<div style="font-size:11px;color:var(--red);margin-top:3px;font-weight:600">'+chevron+' all lead days</div>'+
-        '</div>'+
-        '<div class="acc-hilostack">'+
-          '<span><span class="acc-sublbl">HI</span>'+Math.round(pH)+'°</span>'+
-          '<span><span class="acc-sublbl">LO</span>'+Math.round(pL)+'°</span>'+
-        '</div>'+
-        actualStack+
-        '<div>'+badge+'</div>'+
-      '</div>';
-
-    // Expanded lead-day detail
-    var detailCls='acc-day-detail'+(isExpanded?' open':'');
-    var actualLbl=hasActual?'Hi '+Math.round(aH)+'° / Lo '+Math.round(aL)+'°':'pending';
-    var chipsHtml='<div class="acc-leads-grid">';
-    [1,2,3,4,5].forEach(function(lead){
-      var hk=lead===1?'pred_high':'pred_hi_d'+lead;
-      var lk=lead===1?'pred_low':'pred_lo_d'+lead;
-      var fH=parseFloat(r[hk]),fL=parseFloat(r[lk]);
-      var chipVal,chipErr='';
-      if(isNaN(fH)||isNaN(fL)){
-        chipVal='<div style="color:var(--mu);font-size:12px;margin-top:4px">No data</div>';
-      }else{
-        chipVal='<div class="acc-lead-chip-val">Hi '+Math.round(fH)+'° / Lo '+Math.round(fL)+'°</div>';
-        if(hasActual){
-          var chErr=(Math.abs(aH-fH)+Math.abs(aL-fL))/2;
-          var chC=chErr<=1?'var(--green)':chErr<=3?'var(--yellow)':'#ef4444';
-          chipErr='<div class="acc-lead-chip-err" style="color:'+chC+'">±'+chErr.toFixed(1)+'°</div>';
-        }
-      }
-      chipsHtml+='<div class="acc-lead-chip">'+
-        '<div class="acc-lead-chip-lbl">'+lead+'-Day Out</div>'+
-        chipVal+chipErr+
-      '</div>';
-    });
-    chipsHtml+='</div>';
-    html+='<div class="'+detailCls+'">'+
-      '<div style="font-size:11px;color:var(--mu);margin-bottom:2px">All lead-day forecasts for <strong style="color:var(--white)">'+dateStr+'</strong> · Actual: <strong style="color:var(--white)">'+actualLbl+'</strong></div>'+
-      chipsHtml+
-    '</div>';
-
-    shown++;
-  });
-
-  if(shown===0)html+='<div style="padding:20px;color:var(--mu);font-size:12px;text-align:center">No predictions logged yet.</div>';
-  html+=
-    '</div>'+
-    '<div class="acc-note">'+
-      'Showing last '+dayLimit+' days ('+selectedLead+'-day-out forecast) · Click any row to see all lead-day forecasts · '+
-      'Bust card = worst 1-day forecast in last 30 days · '+
-      'Predictions logged at 8 PM · Actuals: ASOS KRDU via Iowa State Mesonet · '+rows.length+' day'+(rows.length!==1?"s":"")+' total on record'+
-    '</div>'+
-  '</div>';
-  el.innerHTML=html;
+  chartScrub(ch,k,L,step,function(){return at;},show);show(k-1);
 }
-
-// Pre-fetch accuracy sheet data so Almanac tab renders instantly on first click
-setTimeout(accPrefetch,3000);
 
 // ============================================================
 // FIX #3: PWS NETWORK — complete visual card rendering
@@ -3048,26 +2804,44 @@ function fetchMicroclimate(){
 // ============================================================
 // MICROCLIMATE LOGGING + HISTORY
 // ============================================================
-var MC_SHEET_URL=SHEET_URL;
-
+// Farm highs and lows come from Weather Underground, RDU's from the NOAA climate record (RCC-ACIS).
+// KNCRALEI1554 took over from KNCRALEI761 on Dec 23, 2026. The old station's good 2026 days are saved in
+// data/farm-2026.json: its sensor began failing on Aug 22, so later days are left out.
+var FARM_START="2026-12-24";
+function farmMonth(ym){ // {date:[high,low]} for one month from the farm's station
+  var key="farm_"+MAIN_STATION+"_"+ym,done=ym<raleighToday().substring(0,7);
+  if(done)try{var c=JSON.parse(localStorage.getItem(key));if(c)return Promise.resolve(c);}catch(e){}
+  var last=new Date(+ym.substring(0,4),+ym.substring(5),0).getDate(),d=ym.replace("-","");
+  return fetch("https://api.weather.com/v2/pws/history/daily?stationId="+MAIN_STATION+"&format=json&units=e&numericPrecision=decimal&startDate="+d+"01&endDate="+d+last+"&apiKey="+WU_COMMUNITY_KEY)
+    .then(function(r){return r.status===200?r.json():{observations:[]};}).then(function(j){
+      var o={};(j.observations||[]).forEach(function(x){var i=x.imperial||{},k=x.obsTimeLocal.substring(0,10);if(i.tempHigh!=null&&i.tempLow!=null&&k>=FARM_START)o[k]=[i.tempHigh,i.tempLow];});
+      if(done&&Object.keys(o).length)try{localStorage.setItem(key,JSON.stringify(o));}catch(e){}
+      return o;
+    }).catch(function(){return {};});
+}
 function mcFetchHistory(callback){
-  fetch(MC_SHEET_URL+"?tab=Microclimate")
-  .then(function(r){return r.json();})
-  .then(function(d){if(!d.rows)throw 0;callback(d.rows);})
-  .catch(function(){callback(null);});
+  var today=raleighToday(),yr=today.substring(0,4),from=[yr+"-01-01",utcDay(today,-31)].sort()[0],months=[];
+  for(var m=from.substring(0,7);m<=today.substring(0,7);m=utcDay(m+"-28",7).substring(0,7))if(m>=FARM_START.substring(0,7))months.push(m);
+  Promise.all([
+    fetch("https://data.rcc-acis.org/StnData?sid=RDUthr&sdate="+from+"&edate="+today+"&elems=maxt,mint&output=json").then(function(r){if(!r.ok)throw 0;return r.json();}),
+    from<"2027"?fetch("/data/farm-2026.json").then(function(r){return r.ok?r.json():{};}).catch(function(){return {};}):{}
+  ].concat(months.map(farmMonth))).then(function(r){
+    var farm=Object.assign.apply(null,[{}].concat(r.slice(1)));
+    callback(r[0].data.filter(function(d){return !isNaN(parseFloat(d[1]))&&!isNaN(parseFloat(d[2]));}).map(function(d){
+      var f=farm[d[0]];return{date:d[0],rdu_high:d[1],rdu_low:d[2],rwf_high:f?f[0]:"",rwf_low:f?f[1]:""};}));
+  }).catch(function(){callback(null);});
 }
 
 function mcBuildHistory(rows){
-  if(!rows)return'<div class="rkt-empty">The daily farm vs RDU log could not be reached.</div>';
+  if(!rows)return'<div class="rkt-empty">The daily farm and RDU records could not be reached.</div>';
   if(!rows.length){
     return'<div style="background:var(--p2);border:1px solid var(--bd);border-radius:4px;padding:24px;text-align:center;margin-top:18px">'+
       '<div style="font-size:14px;color:var(--mu);margin-bottom:8px">No daily comparisons yet.</div>'+
-      '<div style="font-size:12px;color:var(--mu2)">Daily High &amp; Low temps are recorded each evening at 8 PM ET. </div>'+
+      '<div style="font-size:12px;color:var(--mu2)">They appear once a full day has been recorded.</div>'+
     '</div>';
   }
   // Parse rows — each has: date, rwf_high, rwf_low, rdu_high, rdu_low
   var now=new Date();
-  // Use ET timezone so "today" matches nightly log dates (which run at 8 PM ET)
   var todayStr=now.toLocaleDateString('en-CA',{timeZone:'America/New_York'});
   var yestDate=new Date(now.getTime()-24*60*60*1000);
   var yestStr=yestDate.toLocaleDateString('en-CA',{timeZone:'America/New_York'});
@@ -3132,16 +2906,15 @@ function mcBuildHistory(rows){
   }
 
   var periods=[
-    {label:"Today",        acc:accumulate(null,todayStr)},
     {label:"Yesterday",    acc:accumulate(null,yestStr)},
     {label:"Last 7 Days",  acc:accumulate(week1,null)},
     {label:"Last 30 Days", acc:accumulate(month1,null)},
-    {label:"YTD "+now.getFullYear(), acc:accumulate(ytdCutoff,null)}
+    {label:now.getFullYear()+" so far", acc:accumulate(ytdCutoff,null)}
   ];
 
   var html='<div class="mc-subhdr">Daily High &amp; Low Differential — Red Wolf Farm vs RDU Airport</div>'+
     '<div class="acc-score-row" style="margin-bottom:20px">';
-  periods.forEach(function(p){html+=buildSummaryCard(p.label,p.acc);});
+  periods.forEach(function(p){if(p.acc.count)html+=buildSummaryCard(p.label,p.acc);});
   html+='</div>';
 
   // Yesterday detail card
@@ -3182,7 +2955,8 @@ function mcBuildHistory(rows){
   // Daily breakdown last 7 days
   var recent=parsed.filter(function(r){return r.ts>=week1&&r.date!==todayStr;});
   recent.sort(function(a,b){return b.ts-a.ts;});
-  if(recent.length>0){
+  if(!recent.some(function(r){return r.rwfHi!==null;}))html+='<p class="day-src">The farm\'s new station went online on December 23. Daily comparisons start with its first full day, December 24.</p>';
+  else if(recent.length>0){
     html+='<div class="mc-subhdr">Daily Breakdown — Last 7 Days</div>'+
       '<div style="background:var(--p1);border:1px solid var(--bd);border-radius:4px;overflow:hidden">'+
       '<div class="acc-log-hdr"><div>DATE</div><div>RWF</div><div>RDU</div><div>DIFFERENTIAL</div></div>';
@@ -3207,11 +2981,11 @@ function mcBuildHistory(rows){
     html+='</div>';
   }
 
-  html+='<div class="mc-note2">'+parsed.length+' daily readings recorded at 8 PM ET · Red Wolf Farm via Weather Underground (KNCRALEI1554, earlier KNCRALEI761) · RDU via NOAA ThreadEx (RCC-ACIS)</div>';
+  var both=parsed.filter(function(r){return r.rwfHi!==null;}).length;
+  html+='<div class="mc-note2">'+both+' days compared. Farm: Weather Underground (KNCRALEI1554, and KNCRALEI761 through August 21, 2026, before its sensor failed). RDU: NOAA climate record.</div>';
   return html;
 }
 
-// Microclimate temps are logged server-side at 8 PM ET daily via nightly.gs
 
 // ============================================================
 // WEATHER SCENE ENGINE
