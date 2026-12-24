@@ -2715,9 +2715,10 @@ function fetchPWS(){
       var uvi=o.uv!=null?o.uv:"--";
       var solar=o.solarRadiation!=null?Math.round(o.solarRadiation):"--";
       var obsTime=o.obsTimeLocal?new Date(o.epoch*1000).toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"}):"--";
-      var r1d=!isOwn&&st.rain1d!=null?Number(st.rain1d).toFixed(2):"--";
-      var r7d=!isOwn&&st.rain7d!=null?Number(st.rain7d).toFixed(2):"--";
-      var rtd=imp.precipTotal!=null?Number(imp.precipTotal).toFixed(2)+'"':'--';
+      var noRain=BAD_GAUGE.indexOf(st.id)>=0;
+      var r1d=!noRain&&!isOwn&&st.rain1d!=null?Number(st.rain1d).toFixed(2):"--";
+      var r7d=!noRain&&!isOwn&&st.rain7d!=null?Number(st.rain7d).toFixed(2):"--";
+      var rtd=!noRain&&imp.precipTotal!=null?Number(imp.precipTotal).toFixed(2)+'"':'--';
       html+='<details class="st"><summary class="st-row"><span><b>'+st.name+'</b><small>'+st.loc+', '+obsTime+'</small></span><span class="st-t">'+temp+'°</span><span>'+wspd+' mph</span><span>'+rtd+'</span></summary>'+
         '<div class="pws-grid">'+
           '<div class="pws-stat"><div class="pws-stat-lbl">Feels Like</div><div class="pws-stat-val">'+feels+'°</div></div>'+
@@ -2726,8 +2727,8 @@ function fetchPWS(){
           '<div class="pws-stat"><div class="pws-stat-lbl">Wind</div><div class="pws-stat-val">'+wspd+'</div><div class="pws-stat-unit">mph'+(wspd>0?' from '+wdir:'')+'</div></div>'+
           '<div class="pws-stat"><div class="pws-stat-lbl">Gusts</div><div class="pws-stat-val">'+wgust+'</div><div class="pws-stat-unit">mph</div></div>'+
           '<div class="pws-stat"><div class="pws-stat-lbl">Pressure</div><div class="pws-stat-val">'+pres+'</div><div class="pws-stat-unit">inHg</div></div>'+
-          (!isOwn?'<div class="pws-stat"><div class="pws-stat-lbl">Rain yesterday</div><div class="pws-stat-val">'+r1d+'"</div></div>':'')+
-          (!isOwn?'<div class="pws-stat"><div class="pws-stat-lbl">Rain 7 Days</div><div class="pws-stat-val">'+r7d+'"</div></div>':'')+
+          (!isOwn?'<div class="pws-stat"><div class="pws-stat-lbl">Rain yesterday</div><div class="pws-stat-val">'+r1d+(r1d==="--"?"":'"')+'</div></div>':'')+
+          (!isOwn?'<div class="pws-stat"><div class="pws-stat-lbl">Rain 7 Days</div><div class="pws-stat-val">'+r7d+(r7d==="--"?"":'"')+'</div></div>':'')+
           '<div class="pws-stat"><div class="pws-stat-lbl">UV Index</div><div class="pws-stat-val">'+uvi+'</div></div>'+
           '<div class="pws-stat"><div class="pws-stat-lbl">Solar Rad</div><div class="pws-stat-val">'+solar+'</div><div class="pws-stat-unit">W/m²</div></div>'+
         '</div>'+
