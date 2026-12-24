@@ -807,7 +807,7 @@ footer p{line-height:1.7;font-size:13px;color:var(--mu)}footer a{color:var(--mu)
 </main>
 
 <footer>
-  <p>Station KNCRALEI761, Red Wolf Farm. Data from the National Weather Service, NOAA, Open-Meteo, Weather Underground and Windy.</p>
+  <p>Station KNCRALEI1554, Red Wolf Farm. Data from the National Weather Service, NOAA, Open-Meteo, Weather Underground and Windy.</p>
   <p>For life-threatening weather, follow <a href="https://www.weather.gov/rah/" target="_blank" rel="noopener">NWS Raleigh</a>.</p>
   <p><a href="raleigh-sim.html">Gunnar's Raleigh Sim Game</a></p>
 </footer>
@@ -1111,7 +1111,7 @@ function feelsLike(imp){
 // Red Wolf Farm first. While it is down, the next station in the list that is reporting
 // fills in (KNCRALEI381 is the closest). The farm takes over again by itself.
 // Resolves to {own:bool,name,obs} or null. Readings over 90 minutes old don't count.
-var MAIN_STATION="KNCRALEI761";
+var MAIN_STATION="KNCRALEI1554";
 var FARM_FALLBACK=["KNCRALEI381","KNCRALEI1276","KNCRALEI828"];
 function wuCurrent(id){
   return fetch("https://api.weather.com/v2/pws/observations/current?stationId="+id+"&format=json&units=e&apiKey="+WU_COMMUNITY_KEY)
@@ -2759,7 +2759,7 @@ setTimeout(accPrefetch,3000);
 // FIX #3: PWS NETWORK — complete visual card rendering
 // ============================================================
 var PWS_STATIONS=[
-  {id:"KNCRALEI761",name:"Red Wolf Farm",loc:"S. Wake County / Garner",own:true},
+  {id:"KNCRALEI1554",name:"Red Wolf Farm",loc:"S. Wake County / Garner",own:true},
   {id:"KNCRALEI828",name:"Bragg Residence",loc:"Raleigh",own:false},
   {id:"KNCRALEI1276",name:"Vorbeck Residence",loc:"Juniper",own:false},
   {id:"KNCRALEI668",name:"Wall Residence",loc:"Northwest Raleigh",own:false},
@@ -3068,7 +3068,7 @@ function mcBuildHistory(rows){
     html+='</div>';
   }
 
-  html+='<div class="mc-note2">'+parsed.length+' daily readings recorded at 8 PM ET · KNCRALEI761 via Weather Underground · RDU via NOAA ThreadEx (RCC-ACIS)</div>';
+  html+='<div class="mc-note2">'+parsed.length+' daily readings recorded at 8 PM ET · Red Wolf Farm via Weather Underground (KNCRALEI1554, earlier KNCRALEI761) · RDU via NOAA ThreadEx (RCC-ACIS)</div>';
   return html;
 }
 

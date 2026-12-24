@@ -443,7 +443,7 @@ function backfillActuals_(sheet, ss) {
 }
 
 // ─────────────────────────────────────────────────────────────
-// MICROCLIMATE  (daily High/Low for KNCRALEI761 vs KRDU)
+// MICROCLIMATE  (daily High/Low for KNCRALEI1554 vs KRDU)
 // Writes to "Microclimate" tab: date, rwf_high, rwf_low, rdu_high, rdu_low
 // ─────────────────────────────────────────────────────────────
 function nightlyLogMicroclimate_(ss) {
@@ -465,8 +465,8 @@ function nightlyLogMicroclimate_(ss) {
     var ds          = Utilities.formatDate(td, TZ, 'yyyy-MM-dd');
     var dateCompact = Utilities.formatDate(td, TZ, 'yyyyMMdd');
 
-    // ── Red Wolf Farm (KNCRALEI761) via Weather Underground ──────
-    var wuUrl  = 'https://api.weather.com/v2/pws/history/daily?stationId=KNCRALEI761&format=json&units=e&date=' + dateCompact + '&apiKey=' + WU_KEY;
+    // ── Red Wolf Farm (KNCRALEI1554) via Weather Underground ──────
+    var wuUrl  = 'https://api.weather.com/v2/pws/history/daily?stationId=KNCRALEI1554&format=json&units=e&date=' + dateCompact + '&apiKey=' + WU_KEY;
     var rwfHigh = null, rwfLow = null;
     try {
       var wuResp = UrlFetchApp.fetch(wuUrl, opts);
